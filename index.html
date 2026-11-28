@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erick Sebastián (Cordiaxis) — Desarrollador Junior & Builder</title>
+  <title>Erick Cepeda — Desarrollador Junior Backend &amp; Mobile</title>
+  <meta name="description" content="Portafolio de Erick Cepeda — Desarrollador Junior enfocado en Backend con ASP.NET (C#) y apps móviles con Flutter para iOS y Android." />
+  <link rel="canonical" href="https://erickcepeda.me" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://erickcepeda.me" />
+  <meta property="og:title" content="Erick Cepeda — Desarrollador Junior Backend &amp; Mobile" />
+  <meta property="og:description" content="Backend en ASP.NET (C#) y apps móviles con Flutter para iOS y Android en producción." />
 
-  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code/Meta) -->
+  <!-- Fuentes editoriales y técnicas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,33 +24,19 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            paper: '#F6F3EB',
-            ink: '#141413',
-            vermilion: '#FF4D2A',
-            limepop: '#C8FF3D',
-            cobalt: '#245BFF',
-            marigold: '#FFD23F',
-            night: '#111210',
-            nightcard: '#1B1C19',
-          },
-          keyframes: {
-            marquee: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
-              '50%': { transform: 'translateY(-6px) rotate(1deg)' },
-            }
-          },
-          animation: {
-            marquee: 'marquee 26s linear infinite',
-            floatSlow: 'floatSlow 5s ease-in-out infinite',
+            paper: '#F6F3EA',
+            ink: '#151515',
+            vermilion: '#FF4D2D',
+            limepop: '#C8F550',
+            cobalt: '#2563EB',
+            marigold: '#FFB800',
+            night: '#111215',
+            nightcard: '#1A1C22'
           }
         }
       }
@@ -52,317 +44,247 @@
   </script>
 
   <style>
-    /* Fondo sutil de libreta de ingeniería / papel punteado */
-    .bg-dot-grid {
-      background-image: radial-gradient(#14141322 1.25px, transparent 1.25px);
+    /* Fondo táctil tipo cuaderno de taller */
+    body {
+      background-color: #F6F3EA;
+      background-image: radial-gradient(rgba(21, 21, 21, 0.14) 1px, transparent 1px);
       background-size: 22px 22px;
-    }
-    .dark .bg-dot-grid {
-      background-image: radial-gradient(#F6F3EB1A 1.25px, transparent 1.25px);
-      background-size: 22px 22px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Sombras sólidas táctiles (estilo taller / neo-editorial) */
+    html.dark body {
+      background-color: #111215;
+      background-image: radial-gradient(rgba(246, 243, 234, 0.12) 1px, transparent 1px);
+    }
+
+    /* Sombras sólidas neo-brutalistas */
     .hard-shadow {
-      box-shadow: 5px 5px 0px #141413;
+      box-shadow: 5px 5px 0px #151515;
     }
+    html.dark .hard-shadow {
+      box-shadow: 5px 5px 0px #000000;
+    }
+
     .hard-shadow-sm {
-      box-shadow: 3px 3px 0px #141413;
+      box-shadow: 3px 3px 0px #151515;
     }
+    html.dark .hard-shadow-sm {
+      box-shadow: 3px 3px 0px #000000;
+    }
+
     .hard-shadow-hover {
-      transition: transform 150ms ease, box-shadow 150ms ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .hard-shadow-hover:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0px #141413;
+      box-shadow: 5px 5px 0px #151515;
+    }
+    html.dark .hard-shadow-hover:hover {
+      box-shadow: 5px 5px 0px #000000;
     }
     .hard-shadow-hover:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #141413;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #151515;
     }
 
-    .dark .hard-shadow {
-      box-shadow: 5px 5px 0px #C8FF3D;
+    /* Scrollbar limpio para la terminal */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 6px;
     }
-    .dark .hard-shadow-sm {
-      box-shadow: 3px 3px 0px #C8FF3D;
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
     }
-    .dark .hard-shadow-hover:hover {
-      box-shadow: 7px 7px 0px #C8FF3D;
-    }
-    .dark .hard-shadow-hover:active {
-      box-shadow: 2px 2px 0px #C8FF3D;
-    }
-
-    /* Ocultar scrollbar en pestañas horizontales en móvil */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(200, 245, 80, 0.45);
+      border-radius: 9999px;
     }
   </style>
 </head>
 
-<body class="bg-paper text-ink dark:bg-night dark:text-paper bg-dot-grid font-sans antialiased overflow-x-hidden selection:bg-limepop selection:text-ink transition-colors duration-300">
+<body class="text-ink dark:text-paper font-sans antialiased selection:bg-limepop selection:text-ink overflow-x-hidden">
 
   <!-- =========================================================
-       CINTA SUPERIOR EN VIVO (Ticker con hora local y estado)
+       BARRA DE NAVEGACIÓN SUPERIOR
        ========================================================= -->
-  <div class="bg-ink text-paper dark:bg-limepop dark:text-ink border-b-2 border-ink dark:border-paper py-2 overflow-hidden select-none">
-    <div class="flex whitespace-nowrap animate-marquee font-mono text-xs sm:text-sm font-medium tracking-wide">
-      <div class="flex items-center gap-6 pr-6">
-        <span class="inline-flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-limepop dark:bg-vermilion animate-pulse"></span>
-          DISPONIBLE PARA PRÁCTICAS, FREELANCE Y ROL JUNIOR
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/90 dark:bg-night/90 border-b-2 border-ink dark:border-paper/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Identidad -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-vermilion text-paper font-display font-bold text-base flex items-center justify-center border-2 border-ink hard-shadow-sm group-hover:-rotate-6 transition-transform">
+          EC
         </span>
-        <span>✦</span>
-        <span>PIEDRAS NEGRAS, COAHUILA, MX (28.70° N, 100.52° W)</span>
-        <span>✦</span>
-        <span>APPS REALES EN IOS &amp; ANDROID</span>
-        <span>✦</span>
-        <span>FLUTTER + ASP.NET</span>
-        <span>✦</span>
-        <span>@CORDIAXIS</span>
-        <span>✦</span>
-        <span id="live-clock-1">CARGANDO HORA...</span>
-        <span>✦</span>
-      </div>
-      <!-- Duplicado para loop infinito suave -->
-      <div class="flex items-center gap-6 pr-6" aria-hidden="true">
-        <span class="inline-flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-limepop dark:bg-vermilion animate-pulse"></span>
-          DISPONIBLE PARA PRÁCTICAS, FREELANCE Y ROL JUNIOR
-        </span>
-        <span>✦</span>
-        <span>PIEDRAS NEGRAS, COAHUILA, MX (28.70° N, 100.52° W)</span>
-        <span>✦</span>
-        <span>APPS REALES EN IOS &amp; ANDROID</span>
-        <span>✦</span>
-        <span>FLUTTER + ASP.NET</span>
-        <span>✦</span>
-        <span>@CORDIAXIS</span>
-        <span>✦</span>
-        <span id="live-clock-2">CARGANDO HORA...</span>
-        <span>✦</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       NAVEGACIÓN PRINCIPAL STICKY
-       ========================================================= -->
-  <header class="sticky top-0 z-40 bg-paper/90 dark:bg-night/90 backdrop-blur-md border-b-2 border-ink dark:border-paper/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Marca / Handle -->
-      <a href="#inicio" class="group flex items-center gap-2.5 focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-vermilion border-2 border-ink dark:border-paper flex items-center justify-center font-display font-bold text-paper text-lg hard-shadow-sm group-hover:-rotate-6 transition-transform">
-          CX
-        </div>
         <div class="leading-tight">
-          <span class="block font-display font-bold text-base sm:text-lg tracking-tight">cordiaxis.dev</span>
-          <span class="block font-mono text-[11px] opacity-70">Erick Sebastián</span>
+          <span class="font-display font-bold text-base sm:text-lg block">Erick Cepeda</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider opacity-70 hidden sm:block">ASP.NET &amp; Flutter Dev</span>
         </div>
       </a>
 
-      <!-- Enlaces Desktop -->
-      <nav class="hidden md:flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
-        <a href="#proyectos" class="px-3.5 py-2 rounded-lg hover:bg-marigold hover:text-ink border-2 border-transparent hover:border-ink transition-all">Proyectos</a>
-        <a href="#stack" class="px-3.5 py-2 rounded-lg hover:bg-limepop hover:text-ink border-2 border-transparent hover:border-ink transition-all">Stack</a>
-        <a href="#camino" class="px-3.5 py-2 rounded-lg hover:bg-cobalt hover:text-paper border-2 border-transparent hover:border-ink transition-all">Uni & Ruta</a>
-        <a href="#contacto" class="px-4 py-2 rounded-lg bg-ink text-paper dark:bg-paper dark:text-ink border-2 border-ink dark:border-paper hover:bg-vermilion hover:text-paper dark:hover:bg-vermilion dark:hover:text-paper transition-colors">Hablemos</a>
+      <!-- Enlaces de navegación -->
+      <nav class="hidden md:flex items-center gap-6 font-mono text-xs font-bold uppercase tracking-wide">
+        <a href="#proyectos" class="hover:text-vermilion transition-colors">01. Proyectos</a>
+        <a href="#stack" class="hover:text-vermilion transition-colors">02. Stack</a>
+        <a href="#trayectoria" class="hover:text-vermilion transition-colors">03. Camino</a>
+        <a href="#contacto" class="hover:text-vermilion transition-colors">04. Contacto</a>
       </nav>
 
-      <!-- Controles: Modo Día/Noche + Menú Móvil -->
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" aria-label="Cambiar tema visual"
-          class="p-2.5 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow-sm hard-shadow-hover text-ink dark:text-paper">
-          <!-- Sol / Luna SVG -->
-          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-          </svg>
-          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema"
+          class="px-3 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 font-mono text-xs font-bold hard-shadow-sm hard-shadow-hover flex items-center gap-1.5">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Nocturno</span>
         </button>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
-          class="md:hidden p-2.5 rounded-xl bg-marigold text-ink border-2 border-ink hard-shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
+        <a href="#contacto"
+          class="px-3.5 py-2 rounded-xl bg-limepop text-ink border-2 border-ink font-display font-bold text-xs sm:text-sm hard-shadow-sm hard-shadow-hover">
+          Hablemos ↗
+        </a>
       </div>
-    </div>
-
-    <!-- Menú Móvil Desplegable -->
-    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-ink dark:border-paper/30 bg-paper dark:bg-night px-4 py-4 space-y-2 font-mono text-sm font-bold">
-      <a href="#proyectos" class="mobile-link block px-4 py-3 rounded-xl border-2 border-ink dark:border-paper/40 bg-white dark:bg-nightcard">01. Proyectos Reales</a>
-      <a href="#stack" class="mobile-link block px-4 py-3 rounded-xl border-2 border-ink dark:border-paper/40 bg-white dark:bg-nightcard">02. Stack & Herramientas</a>
-      <a href="#camino" class="mobile-link block px-4 py-3 rounded-xl border-2 border-ink dark:border-paper/40 bg-white dark:bg-nightcard">03. Universidad & Trayectoria</a>
-      <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl border-2 border-ink bg-limepop text-ink">04. Contacto Directo →</a>
     </div>
   </header>
 
-  <main id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-24 space-y-24 sm:space-y-28">
+  <main id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-20 sm:space-y-28">
 
     <!-- =========================================================
-         HERO ASIMÉTRICO: PRESENTACIÓN + CONSOLA INTERACTIVA
+         HERO PRINCIPAL (PRESENTACIÓN + TERMINAL / APP STORES)
          ========================================================= -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-      <!-- Columna Izquierda: Manifiesto Personal -->
+      <!-- Columna izquierda: Propuesta de valor -->
       <div class="lg:col-span-7 space-y-6">
-        <!-- Etiquetas rápidas -->
+        <!-- Badge de estado y ubicación -->
         <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-limepop text-ink border-2 border-ink hard-shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-ink animate-ping"></span>
-            Junior Developer
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-limepop text-ink border-2 border-ink hard-shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            Disponible para rol Junior / Freelance
           </span>
-          <span class="px-3 py-1.5 rounded-full bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50">
-            📍 Piedras Negras, MX
-          </span>
-          <span class="px-3 py-1.5 rounded-full bg-marigold text-ink border-2 border-ink">
-            iOS &amp; Android Dev ✓
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50">
+            📍 Piedras Negras, MX • <span id="live-clock">--:--</span>
           </span>
         </div>
 
-        <!-- Titular Principal -->
-        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.06] tracking-tight">
-          Soy <span class="underline decoration-vermilion decoration-4 underline-offset-4">Erick Sebastián</span>.
-          Construyo apps y backends que
-          <span class="inline-block bg-limepop text-ink px-2.5 py-0.5 rounded-xl border-2 border-ink -rotate-1 mt-1">
-            sí salen a producción.
-          </span>
+        <!-- Titular -->
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight">
+          Construyo backends en
+          <span class="inline-block px-2.5 py-0.5 rounded-xl bg-cobalt text-paper border-2 border-ink -rotate-1">ASP.NET</span>
+          y apps móviles con
+          <span class="inline-block px-2.5 py-0.5 rounded-xl bg-marigold text-ink border-2 border-ink rotate-1">Flutter</span>
+          que llegan a producción.
         </h1>
 
-        <!-- Párrafo humano y directo -->
-        <p class="text-base sm:text-lg leading-relaxed text-ink/85 dark:text-paper/85 max-w-2xl">
-          En internet me encuentras como <strong class="font-mono text-cobalt dark:text-limepop">@Cordiaxis</strong>.
-          Combino mi carrera universitaria con el desarrollo de software real: construyo <strong>backends sólidos en ASP.NET</strong>
-          y <strong>apps móviles e interfaces con Flutter</strong> para <strong>iOS y Android</strong>, conectando
-          <strong>Firebase</strong>, mensajería con <strong>Twilio</strong> e infraestructura en <strong>Cloudflare, GCP y VPS</strong>.
-          Me gusta entender cómo funcionan las cosas por dentro y sacar productos a las tiendas.
+        <p class="text-base sm:text-lg leading-relaxed opacity-85 max-w-2xl">
+          Soy <strong>Erick Cepeda</strong>, estudiante universitario y desarrollador junior enfocado en
+          <strong>C# / ASP.NET Core</strong> en el servidor y <strong>Flutter (Dart)</strong> para
+          <strong>iOS y Android</strong>. No me quedo en prácticas de clase: ya tengo una app de delivery publicada en
+          App Store y Google Play conectada con Firebase, Twilio y servicios en la nube.
         </p>
 
-        <!-- Botones de Acción -->
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <!-- Botones CTA -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#proyectos"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-vermilion text-paper font-display font-bold text-base border-2 border-ink dark:border-paper hard-shadow hard-shadow-hover">
-            Ver lo que he construido
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
+            class="px-5 py-3 rounded-2xl bg-vermilion text-paper font-display font-bold text-sm sm:text-base border-2 border-ink hard-shadow hard-shadow-hover">
+            Ver mis proyectos ↓
           </a>
-
-          <button id="hero-copy-email" type="button"
-            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-nightcard text-ink dark:text-paper font-mono font-bold text-sm border-2 border-ink dark:border-paper/70 hard-shadow hard-shadow-hover">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <a href="https://github.com/Cordiaxis" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-nightcard font-display font-bold text-sm sm:text-base border-2 border-ink dark:border-paper/60 hard-shadow hard-shadow-hover">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
             </svg>
-            Copiar mi correo
-          </button>
+            GitHub ↗
+          </a>
         </div>
 
-        <!-- Mini métricas honestas (nada de "99% satisfacción" inventado) -->
-        <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 hard-shadow-sm">
-            <div class="font-display font-bold text-xl sm:text-2xl text-vermilion">iOS &amp; Android</div>
-            <div class="font-mono text-[11px] sm:text-xs opacity-75 mt-0.5">App en ambas tiendas</div>
+        <!-- Métricas rápidas -->
+        <div class="grid grid-cols-3 gap-3 pt-3 max-w-xl">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/40 hard-shadow-sm">
+            <div class="font-display font-bold text-xl sm:text-2xl text-vermilion">iOS + Android</div>
+            <div class="font-mono text-[11px] opacity-75 mt-0.5">App en producción</div>
           </div>
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 hard-shadow-sm">
-            <div class="font-display font-bold text-xl sm:text-2xl text-cobalt dark:text-limepop">Flutter + .NET</div>
-            <div class="font-mono text-[11px] sm:text-xs opacity-75 mt-0.5">Frontend &amp; Backend</div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/40 hard-shadow-sm">
+            <div class="font-display font-bold text-xl sm:text-2xl text-cobalt">ASP.NET</div>
+            <div class="font-mono text-[11px] opacity-75 mt-0.5">APIs en C#</div>
           </div>
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 hard-shadow-sm">
-            <div class="font-display font-bold text-xl sm:text-2xl">Firebase</div>
-            <div class="font-mono text-[11px] sm:text-xs opacity-75 mt-0.5">+ Cloud &amp; APIs</div>
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/40 hard-shadow-sm">
+            <div class="font-display font-bold text-xl sm:text-2xl text-emerald-600 dark:text-limepop">Firebase</div>
+            <div class="font-mono text-[11px] opacity-75 mt-0.5">Cloud &amp; Realtime</div>
           </div>
         </div>
       </div>
 
-      <!-- Columna Derecha: Widget Interactivo "Terminal + Ficha de Tiendas" -->
+      <!-- Columna derecha: Ventana interactiva (Terminal / App Stores) -->
       <div class="lg:col-span-5">
-        <div class="rounded-2xl bg-ink text-paper border-2 border-ink dark:border-paper hard-shadow overflow-hidden">
-          <!-- Barra superior de ventana -->
-          <div class="flex items-center justify-between px-4 py-3 bg-[#222320] border-b-2 border-paper/15">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-vermilion border border-black/40"></span>
-              <span class="w-3 h-3 rounded-full bg-marigold border border-black/40"></span>
-              <span class="w-3 h-3 rounded-full bg-limepop border border-black/40"></span>
+        <div class="rounded-3xl bg-ink text-paper border-2 border-ink dark:border-paper/50 hard-shadow overflow-hidden">
+          <!-- Barra superior tipo ventana -->
+          <div class="px-4 py-3 bg-white/5 border-b border-paper/15 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-vermilion"></span>
+              <span class="w-3 h-3 rounded-full bg-marigold"></span>
+              <span class="w-3 h-3 rounded-full bg-limepop"></span>
             </div>
-            <!-- Tabs del widget -->
-            <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold">
-              <button data-widget-tab="terminal" class="widget-tab-btn px-2.5 py-1 rounded-md bg-limepop text-ink transition-colors">
-                terminal.sh
+
+            <!-- Pestañas -->
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl font-mono text-[11px] font-bold">
+              <button id="tab-btn-terminal" type="button"
+                class="px-2.5 py-1 rounded-lg bg-limepop text-ink transition-colors">
+                terminal
               </button>
-              <button data-widget-tab="console" class="widget-tab-btn px-2.5 py-1 rounded-md bg-white/10 text-paper/80 hover:bg-white/20 transition-colors">
+              <button id="tab-btn-stores" type="button"
+                class="px-2.5 py-1 rounded-lg text-paper/70 hover:text-paper transition-colors">
                 app-stores
               </button>
             </div>
           </div>
 
-          <!-- Panel 1: Mini Terminal Interactiva -->
-          <div id="tab-terminal" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-3">
-            <div id="terminal-output" class="h-56 overflow-y-auto space-y-2 pr-1 text-paper/90 leading-relaxed">
-              <p class="text-limepop">cordiaxis@piedras-negras:~$ ./intro.sh</p>
-              <p>Hola 👋 Bienvenido a mi espacio de trabajo.</p>
-              <p class="text-paper/70">Haz clic en un comando rápido o escribe <span class="text-marigold">help</span> abajo:</p>
+          <!-- Panel 1: Terminal Interactiva -->
+          <div id="panel-terminal" class="p-4 sm:p-5 space-y-3">
+            <div id="terminal-output" class="terminal-scroll h-56 overflow-y-auto font-mono text-xs leading-relaxed space-y-2 pr-1">
+              <div class="text-paper/60"># Consola interactiva de Erick Cepeda</div>
+              <div class="text-limepop">erick@piedras-negras:~$ whoami</div>
+              <div class="text-paper/90">Erick Cepeda — Backend (ASP.NET / C#) &amp; Mobile (Flutter iOS/Android).</div>
+              <div class="text-paper/60">Escribe <span class="text-marigold">help</span> o toca un comando rápido abajo.</div>
             </div>
 
-            <!-- Botones de comandos rápidos (ideal para móvil y reclutadores con prisa) -->
-            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-paper/15">
-              <button type="button" data-cmd="whoami" class="quick-cmd px-2.5 py-1 rounded-md bg-white/10 hover:bg-limepop hover:text-ink transition-colors text-[11px]">whoami</button>
-              <button type="button" data-cmd="projects" class="quick-cmd px-2.5 py-1 rounded-md bg-white/10 hover:bg-marigold hover:text-ink transition-colors text-[11px]">projects</button>
-              <button type="button" data-cmd="stack" class="quick-cmd px-2.5 py-1 rounded-md bg-white/10 hover:bg-cobalt hover:text-paper transition-colors text-[11px]">stack</button>
-              <button type="button" data-cmd="status" class="quick-cmd px-2.5 py-1 rounded-md bg-white/10 hover:bg-vermilion hover:text-paper transition-colors text-[11px]">status</button>
-              <button type="button" data-cmd="clear" class="quick-cmd px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/20 text-paper/60 text-[11px]">clear</button>
+            <!-- Comandos rápidos -->
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-paper/15">
+              <button type="button" data-cmd="stack" class="quick-cmd px-2.5 py-1 rounded-lg bg-white/10 hover:bg-limepop hover:text-ink font-mono text-[11px] font-bold transition-colors">stack</button>
+              <button type="button" data-cmd="projects" class="quick-cmd px-2.5 py-1 rounded-lg bg-white/10 hover:bg-limepop hover:text-ink font-mono text-[11px] font-bold transition-colors">projects</button>
+              <button type="button" data-cmd="status" class="quick-cmd px-2.5 py-1 rounded-lg bg-white/10 hover:bg-limepop hover:text-ink font-mono text-[11px] font-bold transition-colors">status</button>
+              <button type="button" data-cmd="clear" class="quick-cmd px-2.5 py-1 rounded-lg bg-white/10 hover:bg-vermilion hover:text-paper font-mono text-[11px] font-bold transition-colors">clear</button>
             </div>
 
-            <!-- Input interactivo -->
-            <form id="terminal-form" class="flex items-center gap-2 bg-black/40 rounded-lg px-3 py-2 border border-paper/20 focus-within:border-limepop">
-              <span class="text-limepop font-bold">$</span>
-              <input id="terminal-input" type="text" autocomplete="off" placeholder="Escribe un comando (ej: help)..."
-                class="w-full bg-transparent text-paper placeholder-paper/40 focus:outline-none text-xs sm:text-sm" />
+            <!-- Input de comando -->
+            <form id="terminal-form" class="flex items-center gap-2 bg-black/40 px-3 py-2 rounded-xl border border-paper/15">
+              <span class="font-mono text-xs text-limepop font-bold">$</span>
+              <input id="terminal-input" type="text" autocomplete="off" placeholder="Escribe un comando (help, stack...)"
+                class="w-full bg-transparent text-paper font-mono text-xs focus:outline-none placeholder:text-paper/40" />
+              <button type="submit" class="font-mono text-[11px] font-bold text-marigold hover:underline">Run</button>
             </form>
           </div>
-          <!-- Panel 2: Tarjeta de App Store & Google Play -->
-          <div id="tab-console" class="hidden p-5 space-y-4 font-sans">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-limepop">App Store &amp; Google Play</span>
-                <h3 class="font-display font-bold text-lg mt-0.5">Publicación Multiplataforma</h3>
-                <p class="font-mono text-xs text-paper/65">Developer: Cordiaxis</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-limepop/20 text-limepop border border-limepop/50 font-mono text-[11px] font-bold">
-                LIVE iOS + ANDROID ✓
-              </span>
-            </div>
 
-            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-2">
-              <div class="flex items-center justify-between">
+          <!-- Panel 2: Ficha de App Stores -->
+          <div id="panel-stores" class="hidden p-4 sm:p-5 space-y-4">
+            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-sm">🍕 Mozarella Pizza Delivery</span>
                 <span class="px-2 py-0.5 rounded bg-limepop text-ink font-mono text-[10px] font-bold">PRODUCCIÓN</span>
               </div>
-              <p class="font-mono text-xs text-paper/65">Flutter • com.weebman.delivery</p>
+              <p class="font-mono text-xs text-paper/65">Flutter • App iOS &amp; Android</p>
               <p class="text-xs text-paper/80 leading-relaxed">
                 Publicada y en producción tanto en <strong>iOS</strong> como en <strong>Android</strong>, superando revisiones,
                 pruebas cerradas y cumplimiento de políticas en ambas tiendas.
               </p>
+              <!-- Botones dinámicos de tiendas en la ficha del hero -->
+              <div id="console-mozarella-links" class="flex flex-wrap gap-2 pt-1"></div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
-              <div class="p-3 rounded-xl bg-white/5 border border-paper/10">
-                <span class="block text-paper/50 text-[10px]">BACKEND &amp; CLOUD</span>
-                <span class="font-bold text-marigold">ASP.NET + Firebase</span>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm">🗺️ MiRuta</span>
+                <span class="px-2 py-0.5 rounded bg-marigold text-ink font-mono text-[10px] font-bold">EN DESARROLLO</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-paper/10">
-                <span class="block text-paper/50 text-[10px]">APIS &amp; EDGE</span>
-                <span class="font-bold text-limepop">Twilio + Cloudflare</span>
-              </div>
+              <p class="text-xs text-paper/75 leading-relaxed">
+                Proyecto móvil enfocado en movilidad y rutas con Flutter + Firebase. Próximamente en tiendas.
+              </p>
             </div>
           </div>
         </div>
@@ -370,80 +292,74 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 01: PROYECTOS REALES (Con simulador interactivo)
+         01 // PROYECTOS REALES + GITHUB
          ========================================================= -->
-    <section id="proyectos" class="space-y-8 scroll-mt-24">
+    <section id="proyectos" class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink dark:border-paper/30 pb-5">
         <div>
           <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion">01 // Trabajo real</span>
           <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Proyectos con calle, no solo tareas.</h2>
         </div>
-        <p class="font-mono text-xs sm:text-sm opacity-75 max-w-sm">
-          Cada proyecto aquí me enseñó a lidiar con usuarios, APIs, despliegue o reglas de tiendas reales.
-        </p>
+        <div class="flex flex-col sm:items-end gap-2.5">
+          <p class="font-mono text-xs sm:text-sm opacity-75 max-w-sm sm:text-right">
+            Cada proyecto aquí me enseñó a lidiar con usuarios, APIs, despliegue o reglas de tiendas reales.
+          </p>
+          <button id="open-links-modal" type="button"
+            class="inline-flex items-center gap-2 self-start sm:self-end px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard text-ink dark:text-paper font-mono text-xs font-bold border-2 border-ink dark:border-paper/60 hard-shadow-sm hard-shadow-hover">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"></path>
+            </svg>
+            Gestionar links de tiendas
+          </button>
+        </div>
       </div>
 
-      <!-- Grid Editorial Asimétrico -->
+      <!-- Grid principal de proyectos -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- PROYECTO ESTRELLA: Mozarella Pizza Delivery (Ocupa 7 cols) -->
+        <!-- Proyecto Destacado: Mozarella Pizza Delivery -->
         <article class="lg:col-span-7 rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-vermilion text-paper font-mono text-xs font-bold border-2 border-ink">
-                PRODUCCIÓN • IOS &amp; ANDROID
-              </span>
-              <span class="font-mono text-xs opacity-65">com.weebman.delivery</span>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-lg bg-limepop text-ink font-mono text-[11px] font-bold border border-ink">🚀 EN PRODUCCIÓN (iOS &amp; ANDROID)</span>
+              <span class="font-mono text-xs opacity-65">App de Delivery Real</span>
             </div>
 
-            <div>
-              <h3 class="font-display font-bold text-2xl sm:text-3xl">Mozarella Pizza Delivery</h3>
-              <p class="mt-2 text-sm sm:text-base text-ink/80 dark:text-paper/80 leading-relaxed">
-                Aplicación móvil de pedidos y entregas a domicilio construida con <strong>Flutter</strong> y disponible en
-                <strong>producción para iOS y Android</strong>. Conecta backend propio, servicios de <strong>Firebase</strong>,
-                gestión de pedidos en tiempo real y notificaciones automatizadas.
-              </p>
-            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">🍕 Mozarella Pizza Delivery</h3>
 
-            <!-- MINI SIMULADOR INTERACTIVO DE PEDIDO -->
-            <div class="rounded-2xl bg-paper dark:bg-night border-2 border-ink dark:border-paper/40 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-vermilion"></span>
-                  Demo del flujo de pedido
-                </span>
+            <p class="text-sm sm:text-base opacity-85 leading-relaxed">
+              Aplicación móvil de pedidos a domicilio construida en <strong>Flutter</strong> y respaldada por servicios en
+              <strong>ASP.NET</strong>, <strong>Firebase</strong> y <strong>Twilio</strong>. Publicada oficialmente en
+              <strong>App Store</strong> y <strong>Google Play</strong> para clientes reales.
+            </p>
+
+            <!-- Simulador interactivo del flujo de pedido -->
+            <div class="p-4 rounded-2xl bg-paper dark:bg-night border-2 border-ink dark:border-paper/30 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold uppercase tracking-wide">Simulador de flujo real</span>
                 <button id="simulate-order-btn" type="button"
-                  class="px-3 py-1.5 rounded-lg bg-limepop text-ink font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover">
-                  ▶ Simular Pedido
+                  class="px-3 py-1.5 rounded-xl bg-vermilion text-paper font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover">
+                  ▶ Simular pedido
                 </button>
               </div>
 
-              <!-- Barra de pasos -->
-              <div class="grid grid-cols-4 gap-2 text-center font-mono text-[10px] sm:text-xs">
-                <div id="step-1" class="order-step p-2 rounded-xl border-2 border-ink/20 dark:border-paper/20 bg-white/60 dark:bg-white/5 transition-all">
-                  <div class="text-base">🍕</div>
-                  <div class="font-bold mt-0.5">Pedido</div>
-                </div>
-                <div id="step-2" class="order-step p-2 rounded-xl border-2 border-ink/20 dark:border-paper/20 bg-white/60 dark:bg-white/5 transition-all">
-                  <div class="text-base">📲</div>
-                  <div class="font-bold mt-0.5">SMS Twilio</div>
-                </div>
-                <div id="step-3" class="order-step p-2 rounded-xl border-2 border-ink/20 dark:border-paper/20 bg-white/60 dark:bg-white/5 transition-all">
-                  <div class="text-base">🛵</div>
-                  <div class="font-bold mt-0.5">En camino</div>
-                </div>
-                <div id="step-4" class="order-step p-2 rounded-xl border-2 border-ink/20 dark:border-paper/20 bg-white/60 dark:bg-white/5 transition-all">
-                  <div class="text-base">✅</div>
-                  <div class="font-bold mt-0.5">Entregado</div>
-                </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px] font-bold text-center">
+                <div id="step-1" class="order-step p-2 rounded-xl border border-ink/30 dark:border-paper/25 transition-all">1. Pedido</div>
+                <div id="step-2" class="order-step p-2 rounded-xl border border-ink/30 dark:border-paper/25 transition-all">2. Twilio / Push</div>
+                <div id="step-3" class="order-step p-2 rounded-xl border border-ink/30 dark:border-paper/25 transition-all">3. En camino</div>
+                <div id="step-4" class="order-step p-2 rounded-xl border border-ink/30 dark:border-paper/25 transition-all">4. Entregado</div>
               </div>
-              <p id="order-log" class="font-mono text-xs text-ink/70 dark:text-paper/70 bg-white dark:bg-nightcard px-3 py-2 rounded-lg border border-ink/15 dark:border-paper/15">
-                Estado: Listo para probar el ciclo de entrega.
+
+              <p id="order-log" class="font-mono text-xs opacity-80">
+                Presiona "Simular pedido" para ver el recorrido entre Flutter, ASP.NET, Firebase y Twilio.
               </p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
+          <div class="flex flex-col gap-4 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
+            <!-- Enlaces a App Store y Google Play (Mozarella) -->
+            <div id="links-mozarella" class="flex flex-wrap items-center gap-2.5"></div>
+
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
               <span class="px-2.5 py-1 rounded-md bg-marigold/60 text-ink border border-ink">Flutter</span>
               <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">iOS &amp; Android</span>
@@ -454,487 +370,481 @@
           </div>
         </article>
 
-        <!-- PROYECTO 02: MiRuta (Ocupa 5 cols) -->
+        <!-- Proyecto 2: MiRuta -->
         <article class="lg:col-span-5 rounded-3xl bg-marigold text-ink border-2 border-ink hard-shadow p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs font-bold">
-                MOBILE • FLUTTER &amp; FIREBASE
-              </span>
-              <span class="font-mono text-xs font-bold opacity-75">Org: Cordiaxis</span>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-lg bg-ink text-paper font-mono text-[11px] font-bold">🗺️ EN CONSTRUCCIÓN</span>
+              <span class="font-mono text-xs font-bold opacity-80">Movilidad</span>
             </div>
 
-            <div>
-              <h3 class="font-display font-bold text-2xl sm:text-3xl">MiRuta</h3>
-              <p class="mt-2 text-sm sm:text-base text-ink/90 leading-relaxed">
-                Proyecto enfocado en movilidad y seguimiento de rutas locales, diseñado para móviles con <strong>Flutter</strong>
-                y respaldado en la nube con <strong>Firebase</strong> para autenticación, datos en tiempo real y geolocalización.
-              </p>
-            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">MiRuta</h3>
 
-            <!-- Diagrama visual minimalista -->
-            <div class="rounded-2xl bg-paper border-2 border-ink p-4 font-mono text-xs space-y-2">
-              <div class="flex items-center justify-between font-bold">
-                <span>🗺️ Arquitectura MiRuta</span>
-                <span class="text-cobalt">Mobile</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 pt-1 text-[11px]">
-                <span class="px-2 py-1 rounded bg-white border border-ink">Flutter</span>
-                <span>━━▶</span>
-                <span class="px-2 py-1 rounded bg-vermilion text-paper border border-ink">Firebase</span>
-                <span>━━▶</span>
-                <span class="px-2 py-1 rounded bg-limepop border border-ink">Auth &amp; DB</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold pt-2 border-t-2 border-dashed border-ink/25">
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Flutter</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Dart</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Firebase</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Geolocalización</span>
-          </div>
-        </article>
-
-        <!-- PROYECTO 03: Infraestructura, Automatización & Cloud (Ocupa 6 cols) -->
-        <article class="lg:col-span-6 rounded-3xl bg-cobalt text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-paper text-ink font-mono text-xs font-bold border-2 border-ink">
-                DEVOPS & CLOUD
-              </span>
-              <span class="font-mono text-xs opacity-80">Producción real</span>
-            </div>
-            <h3 class="font-display font-bold text-2xl">Infraestructura, VPS & Integraciones</h3>
-            <p class="text-sm sm:text-base text-paper/90 leading-relaxed">
-              Experiencia práctica configurando dominios y protección con <strong>Cloudflare</strong>, servicios en
-              <strong>Google Cloud & Firebase</strong>, servidores <strong>VPS</strong> y flujos de comunicación automatizados
-              con <strong>Twilio</strong>. No me asusta abrir una terminal Linux ni revisar logs en producción.
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Aplicación móvil en desarrollo pensada para facilitar la consulta de rutas y recorridos urbanos en tiempo real,
+              combinando <strong>Flutter</strong> en el cliente y <strong>Firebase</strong> para sincronización de datos y mapas.
             </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold text-ink">
-            <span class="px-2.5 py-1 rounded-md bg-limepop border border-ink">Cloudflare</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">GCP / Firebase</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Twilio SMS</span>
-            <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Linux VPS</span>
-          </div>
-        </article>
 
-        <!-- PROYECTO 04: Backend ASP.NET & Flujos AI (Ocupa 6 cols) -->
-        <article class="lg:col-span-6 rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-limepop text-ink font-mono text-xs font-bold border-2 border-ink">
-                BACKEND .NET &amp; AI WORKFLOWS
-              </span>
-              <span class="font-mono text-xs opacity-70">@cordiaxis</span>
-            </div>
-            <h3 class="font-display font-bold text-2xl">APIs en ASP.NET &amp; Desarrollo con IA</h3>
-            <p class="text-sm sm:text-base text-ink/80 dark:text-paper/80 leading-relaxed">
-              Construyo servicios y APIs REST escalables con <strong>ASP.NET y C#</strong>, apoyándome en herramientas modernas
-              de IA y agentes (<strong>GitHub, Gemini</strong>) para acelerar desarrollo y pruebas, manteniendo siempre el criterio técnico y el control del código.
-            </p>
+            <ul class="space-y-2 font-mono text-xs font-bold pt-1">
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-paper border border-ink flex items-center justify-center">✓</span>
+                Arquitectura móvil multiplataforma (iOS/Android)
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-paper border border-ink flex items-center justify-center">✓</span>
+                Integración de geolocalización y datos en vivo
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-paper border border-ink flex items-center justify-center">✓</span>
+                Preparada para publicación en tiendas
+              </li>
+            </ul>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+
+          <div class="flex flex-col gap-3.5 pt-3 border-t-2 border-dashed border-ink/25">
+            <!-- Enlaces a tiendas o badge de "Próximamente" (MiRuta) -->
+            <div id="links-miruta" class="flex flex-wrap items-center gap-2"></div>
+
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">ASP.NET Core</span>
-              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">C#</span>
-              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">REST APIs</span>
-              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">Git &amp; GitHub</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Flutter</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Dart</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper border border-ink">Geolocalización</span>
             </div>
-            <a href="https://github.com/cordiaxis" target="_blank" rel="noopener noreferrer"
-              class="font-mono text-xs font-bold underline decoration-2 hover:text-vermilion">
-              Ver GitHub ↗
+          </div>
+        </article>
+
+        <!-- Proyectos de código abierto en GitHub -->
+        <div class="col-span-full space-y-5 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-ink text-paper dark:bg-limepop dark:text-ink font-mono text-[11px] font-bold">GITHUB</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl">Más proyectos en mi repositorio</h3>
+            </div>
+            <a href="https://github.com/Cordiaxis" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard text-ink dark:text-paper font-mono text-xs font-bold border-2 border-ink dark:border-paper/60 hard-shadow-sm hard-shadow-hover">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              Ver perfil de GitHub ↗
             </a>
           </div>
-        </article>
 
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Proyecto GitHub 1: Aplicación de Química -->
+            <article class="rounded-3xl bg-white dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg bg-cobalt text-paper font-mono text-[11px] font-bold border border-ink">🧪 APP EDUCATIVA</span>
+                  <span id="gh-lang-quimica" class="px-2.5 py-1 rounded-lg bg-paper dark:bg-night font-mono text-[11px] font-bold border border-ink dark:border-paper/40">Repositorio GitHub</span>
+                </div>
+                <h4 class="font-display font-bold text-2xl">Aplicación de Química</h4>
+                <p id="gh-desc-quimica" class="text-sm opacity-85 leading-relaxed">
+                  Aplicación enfocada en consultas y herramientas prácticas de química, diseñada para facilitar el aprendizaje y cálculo rápido de conceptos desde una interfaz clara y directa.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <a href="https://github.com/Cordiaxis/Aplicacion_de_Quimica" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors">
+                    Ver código en GitHub ↗
+                  </a>
+                  <span id="gh-meta-quimica" class="font-mono text-[11px] opacity-65">Código público</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyecto GitHub 2: WiFi Viewer -->
+            <article class="rounded-3xl bg-white dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg bg-vermilion text-paper font-mono text-[11px] font-bold border border-ink">📡 UTILIDAD / REDES</span>
+                  <span id="gh-lang-wifi" class="px-2.5 py-1 rounded-lg bg-paper dark:bg-night font-mono text-[11px] font-bold border border-ink dark:border-paper/40">Repositorio GitHub</span>
+                </div>
+                <h4 class="font-display font-bold text-2xl">WiFi Viewer</h4>
+                <p id="gh-desc-wifi" class="text-sm opacity-85 leading-relaxed">
+                  Herramienta práctica para visualizar e inspeccionar información de redes Wi-Fi de forma rápida, enfocada en utilidad directa y una experiencia limpia.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <a href="https://github.com/Cordiaxis/Wifi-Viewer" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors">
+                    Ver código en GitHub ↗
+                  </a>
+                  <span id="gh-meta-wifi" class="font-mono text-[11px] opacity-65">Código público</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECCIÓN 02: STACK INTERACTIVO ("TABLERO DE STICKERS")
+         02 // STACK INTERACTIVO (SIN BARRAS DE PORCENTAJE FALSAS)
          ========================================================= -->
-    <section id="stack" class="space-y-7 scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <section id="stack" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink dark:border-paper/30 pb-5">
         <div>
           <span class="font-mono text-xs font-bold uppercase tracking-widest text-cobalt dark:text-limepop">02 // Caja de herramientas</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Sin barras falsas de "90% en Flutter".</h2>
-          <p class="text-sm sm:text-base opacity-75 mt-1">Haz clic en cualquier herramienta para ver exactamente cómo la uso en mis proyectos.</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Mi stack real, sin relleno.</h2>
         </div>
-
-        <!-- Filtros de categoría -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-xs font-bold">
-          <button data-filter="all" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-ink text-paper dark:bg-limepop dark:text-ink border-2 border-ink whitespace-nowrap">Todo</button>
-          <button data-filter="mobile" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 whitespace-nowrap">Mobile &amp; UI</button>
-          <button data-filter="backend" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 whitespace-nowrap">Backend &amp; Cloud</button>
-          <button data-filter="tools" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/50 whitespace-nowrap">APIs &amp; Workflow</button>
-        </div>
+        <p class="font-mono text-xs sm:text-sm opacity-75 max-w-sm sm:text-right">
+          Toca cualquier tecnología para ver cómo la uso en mis proyectos.
+        </p>
       </div>
 
-      <!-- Tablero de Stickers -->
-      <div id="stack-grid" class="flex flex-wrap gap-3">
-        <!-- Generado dinámicamente por JS para interactividad completa -->
+      <!-- Filtros -->
+      <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+        <button type="button" data-filter="all" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-ink text-paper dark:bg-limepop dark:text-ink border-2 border-ink dark:border-paper/60 hard-shadow-sm">Todo</button>
+        <button type="button" data-filter="mobile" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow-sm">Mobile &amp; UI</button>
+        <button type="button" data-filter="backend" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow-sm">Backend &amp; Cloud</button>
+        <button type="button" data-filter="tools" class="stack-filter-btn px-3.5 py-2 rounded-xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow-sm">APIs &amp; Workflow</button>
       </div>
 
-      <!-- Caja de detalle de la herramienta seleccionada -->
-      <div id="stack-detail-box" class="rounded-2xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span id="stack-detail-cat" class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-limepop text-ink border border-ink">Mobile &amp; UI</span>
-          <h3 id="stack-detail-title" class="font-display font-bold text-xl mt-1.5">Flutter &amp; Dart</h3>
-          <p id="stack-detail-desc" class="text-sm opacity-80 mt-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Stickers -->
+        <div id="stack-grid" class="lg:col-span-7 flex flex-wrap gap-3"></div>
+
+        <!-- Ficha de detalle -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="stack-detail-cat" class="font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion">Mobile &amp; UI</span>
+            <span id="stack-detail-badge" class="px-2.5 py-1 rounded-lg bg-limepop text-ink font-mono text-[11px] font-bold border border-ink">Core Frontend 📱</span>
+          </div>
+          <h3 id="stack-detail-title" class="font-display font-bold text-2xl">Flutter &amp; Dart</h3>
+          <p id="stack-detail-desc" class="text-sm leading-relaxed opacity-85">
             Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS y Android desde una sola base de código.
           </p>
         </div>
-        <div id="stack-detail-badge" class="shrink-0 font-mono text-xs font-bold px-4 py-2 rounded-xl bg-paper dark:bg-night border-2 border-ink dark:border-paper/40">
-          Core Frontend 📱
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 // TRAYECTORIA Y FORMA DE TRABAJAR
+         ========================================================= -->
+    <section id="trayectoria" class="space-y-8">
+      <div class="border-b-2 border-ink dark:border-paper/30 pb-5">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion">03 // Cómo trabajo</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">De la universidad a producción.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-cobalt text-paper font-mono text-xs font-bold border border-ink">01. Bases sólidas</span>
+          <h3 class="font-display font-bold text-xl">Formación universitaria + práctica diaria</h3>
+          <p class="text-sm opacity-85 leading-relaxed">
+            Combino mi carrera universitaria con desarrollo real fuera del aula: programación orientada a objetos en C#, arquitectura de APIs en ASP.NET y desarrollo móvil multiplataforma.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-limepop text-ink font-mono text-xs font-bold border border-ink">02. Infraestructura real</span>
+          <h3 class="font-display font-bold text-xl">Sin miedo al despliegue</h3>
+          <p class="text-sm opacity-85 leading-relaxed">
+            Configurar dominios en Cloudflare, levantar servicios en VPS Linux, integrar Twilio y pasar revisiones en App Store y Google Play me enseñó a pensar en el producto completo.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-marigold text-ink font-mono text-xs font-bold border border-ink">03. Criterio técnico</span>
+          <h3 class="font-display font-bold text-xl">IA como copiloto, no como muleta</h3>
+          <p class="text-sm opacity-85 leading-relaxed">
+            Uso herramientas modernas de IA para acelerar investigación, pruebas y debugging, pero entiendo el código que entrego porque sé que en producción la responsabilidad es mía.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECCIÓN 03: UNIVERSIDAD & MI MANERA DE TRABAJAR
+         04 // CONTACTO DIRECTO
          ========================================================= -->
-    <section id="camino" class="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-24">
-
-      <!-- Columna Universidad + Timeline -->
-      <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 sm:p-8 space-y-6">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion">03 // Formación & Ruta</span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Universidad + Aprender haciendo</h2>
-          </div>
-          <span class="text-3xl">🎓</span>
-        </div>
-
-        <!-- Timeline vertical -->
-        <div class="space-y-6 border-l-2 border-ink dark:border-paper/40 pl-5 ml-2">
-          <!-- Hito 1: Carrera Universitaria (Editable en vivo si quiere ajustarlo) -->
-          <div class="relative">
-            <span class="absolute -left-[27px] top-1 w-4 h-4 rounded-full bg-cobalt border-2 border-ink"></span>
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-              <span class="px-2 py-0.5 rounded bg-cobalt text-paper">EN CURSO</span>
-              <span class="opacity-70">Carrera Universitaria</span>
-            </div>
-            <h3 class="font-display font-bold text-lg mt-1">Estudiante Universitario en Tecnología / Software</h3>
-            <p class="text-sm opacity-80 mt-1 leading-relaxed">
-              Construyendo bases sólidas en lógica de programación, estructuras de datos, bases de datos y arquitectura de software, mientras aplico todo directamente en proyectos reales fuera del aula.
-            </p>
-          </div>
-
-          <!-- Hito 2: Publicación iOS & Android -->
-          <div class="relative">
-            <span class="absolute -left-[27px] top-1 w-4 h-4 rounded-full bg-limepop border-2 border-ink"></span>
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-              <span class="px-2 py-0.5 rounded bg-limepop text-ink border border-ink">2026</span>
-              <span class="opacity-70">Hito de Producción</span>
-            </div>
-            <h3 class="font-display font-bold text-lg mt-1">Lanzamiento en iOS y Android como Cordiaxis</h3>
-            <p class="text-sm opacity-80 mt-1 leading-relaxed">
-              Publicación en producción de <strong>Mozarella Pizza Delivery</strong> en <strong>App Store y Google Play</strong>,
-              superando pruebas, verificación de desarrollador y despliegue real para usuarios finales.
-            </p>
-          </div>
-
-          <!-- Hito 3: Autoaprendizaje continuo -->
-          <div class="relative">
-            <span class="absolute -left-[27px] top-1 w-4 h-4 rounded-full bg-marigold border-2 border-ink"></span>
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-              <span class="px-2 py-0.5 rounded bg-marigold text-ink border border-ink">CONSTANTE</span>
-              <span class="opacity-70">Comunidad &amp; Práctica</span>
-            </div>
-            <h3 class="font-display font-bold text-lg mt-1">Especialización en Backend .NET, Flutter &amp; Cloud</h3>
-            <p class="text-sm opacity-80 mt-1 leading-relaxed">
-              Aprendizaje continuo en arquitectura backend con <strong>ASP.NET</strong>, apps multiplataforma con <strong>Flutter</strong>,
-              <strong>Firebase</strong>, servidores VPS y desarrollo potenciado con IA.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Columna "Cómo trabajo / Mi filosofía" -->
-      <div class="lg:col-span-5 rounded-3xl bg-limepop text-ink border-2 border-ink hard-shadow p-6 sm:p-8 flex flex-col justify-between gap-6">
-        <div class="space-y-4">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-ink text-paper inline-block">
-            ¿Por qué trabajar conmigo?
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight">
-            Mentalidad de junior con hambre de resolver problemas reales.
+    <section id="contacto" class="rounded-3xl bg-ink text-paper border-2 border-ink dark:border-paper/50 hard-shadow p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-lg bg-limepop text-ink font-mono text-xs font-bold">04 // CONTACTO</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+            ¿Buscas un desarrollador junior con hambre de aprender y código en producción?
           </h2>
+          <p class="text-sm sm:text-base text-paper/80 leading-relaxed">
+            Estoy abierto a oportunidades como desarrollador junior en <strong>Backend (ASP.NET / C#)</strong> o
+            <strong>Mobile (Flutter iOS/Android)</strong>, ya sea en modalidad remota, híbrida o por proyecto.
+          </p>
 
-          <ul class="space-y-3.5 pt-2 text-sm sm:text-base font-medium">
-            <li class="flex items-start gap-3">
-              <span class="shrink-0 w-6 h-6 rounded-lg bg-ink text-limepop flex items-center justify-center font-mono text-xs font-bold mt-0.5">01</span>
-              <span><strong>No me quedo en tutoriales:</strong> Si aprendo algo, lo llevo a una app, un servidor o un caso de uso real.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="shrink-0 w-6 h-6 rounded-lg bg-ink text-limepop flex items-center justify-center font-mono text-xs font-bold mt-0.5">02</span>
-              <span><strong>Curiosidad técnica completa:</strong> Me interesa tanto que la UI se sienta viva como que el backend, el DNS y las APIs no fallen.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="shrink-0 w-6 h-6 rounded-lg bg-ink text-limepop flex items-center justify-center font-mono text-xs font-bold mt-0.5">03</span>
-              <span><strong>Velocidad + criterio:</strong> Uso herramientas modernas e IA para ir más rápido, pero siempre verifico y entiendo el código.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-paper border-2 border-ink font-mono text-xs">
-          <div class="font-bold">⚡ Buscando actualmente:</div>
-          <div class="mt-1 opacity-85">Prácticas profesionales, posiciones Junior (Remoto o Coahuila) y proyectos freelance de apps móviles (Flutter) o backend (.NET).</div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- =========================================================
-         SECCIÓN 04: CONTACTO DIRECTO (Sin protocolo aburrido)
-         ========================================================= -->
-    <section id="contacto" class="scroll-mt-24">
-      <div class="rounded-3xl bg-ink text-paper dark:bg-nightcard border-2 border-ink dark:border-paper hard-shadow p-6 sm:p-10 lg:p-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-          <div class="lg:col-span-7 space-y-5">
-            <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-vermilion text-paper">
-              04 // Contacto
-            </span>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl leading-tight">
-              ¿Tienes un equipo, una vacante o una idea? <span class="text-limepop">Hablemos.</span>
-            </h2>
-            <p class="text-sm sm:text-base text-paper/80 max-w-xl leading-relaxed">
-              Respondo rápido. Ya sea para sumarme como desarrollador junior en backend (.NET) o mobile (Flutter), o platicar sobre código, escríbeme directo.
-            </p>
-
-            <!-- Correo copiando al portapapeles -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button id="contact-copy-btn" type="button"
-                class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-limepop text-ink font-mono font-bold text-xs sm:text-sm border-2 border-ink hard-shadow-sm hover:bg-marigold transition-colors">
-                <span>ericksebastian250607@gmail.com</span>
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-
-              <a href="https://github.com/cordiaxis" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-paper font-mono font-bold text-xs sm:text-sm border border-paper/25 transition-colors">
-                GitHub ↗
-              </a>
-              <a href="https://www.tiktok.com/@cordiaxis" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-paper font-mono font-bold text-xs sm:text-sm border border-paper/25 transition-colors">
-                TikTok @cordiaxis ↗
-              </a>
-            </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="copy-email-btn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-limepop hover:text-ink text-paper font-mono text-xs sm:text-sm font-bold border border-paper/25 transition-colors">
+              📋 contact@erickcepeda.me
+            </button>
           </div>
-
-          <!-- Formulario rápido que prepara el correo o copia el mensaje -->
-          <div class="lg:col-span-5">
-            <form id="contact-form" class="rounded-2xl bg-paper text-ink border-2 border-ink p-5 space-y-3.5">
-              <div class="font-display font-bold text-lg">Envíame un mensaje rápido ✉️</div>
-
-              <div>
-                <label for="sender-name" class="block font-mono text-[11px] font-bold uppercase mb-1">Tu nombre o empresa</label>
-                <input id="sender-name" type="text" required placeholder="Ej. Ana — Tech Recruiter"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-cobalt" />
-              </div>
-
-              <div>
-                <label for="sender-msg" class="block font-mono text-[11px] font-bold uppercase mb-1">¿En qué te puedo ayudar?</label>
-                <textarea id="sender-msg" rows="3" required placeholder="Hola Erick, vimos tu portafolio y nos gustaría platicar sobre..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-cobalt resize-none"></textarea>
-              </div>
-
-              <button type="submit"
-                class="w-full py-3 rounded-xl bg-vermilion text-paper font-display font-bold text-sm border-2 border-ink hard-shadow-sm hard-shadow-hover">
-                Abrir en mi correo →
-              </button>
-            </form>
-          </div>
-
         </div>
+
+        <form id="contact-form" class="lg:col-span-6 space-y-3.5 bg-white/5 p-5 rounded-2xl border border-paper/15">
+          <div>
+            <label for="sender-name" class="block font-mono text-xs font-bold uppercase text-paper/75 mb-1">Tu nombre o empresa</label>
+            <input id="sender-name" type="text" required placeholder="Ej. Ana — Equipo de Ingeniería"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-paper/20 text-paper text-sm focus:outline-none focus:border-limepop" />
+          </div>
+          <div>
+            <label for="sender-msg" class="block font-mono text-xs font-bold uppercase text-paper/75 mb-1">Mensaje</label>
+            <textarea id="sender-msg" rows="3" required placeholder="Cuéntame sobre la vacante o el proyecto..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-paper/20 text-paper text-sm focus:outline-none focus:border-limepop"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full py-3 rounded-xl bg-vermilion hover:bg-limepop hover:text-ink text-paper font-display font-bold text-sm border-2 border-paper/20 transition-colors">
+            Enviar correo directo ↗
+          </button>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- =========================================================
-       FOOTER COMPACTO
-       ========================================================= -->
-  <footer class="border-t-2 border-ink dark:border-paper/30 py-8 bg-white/60 dark:bg-nightcard/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
-      <div class="font-bold">
-        © <span id="current-year">2026</span> Erick Sebastián Santibañez Cepeda (<span class="text-vermilion">@Cordiaxis</span>)
-      </div>
-      <div class="opacity-75">
-        Hecho desde Piedras Negras, Coahuila • Cero plantillas aburridas.
+  <!-- Pie de página -->
+  <footer class="border-t-2 border-ink dark:border-paper/20 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs opacity-75">
+      <div>© <span id="year-now">2026</span> Erick Cepeda — Piedras Negras, Coahuila, MX.</div>
+      <div class="flex items-center gap-2">
+        <a href="https://erickcepeda.me" class="hover:text-vermilion underline underline-offset-4 transition-colors">erickcepeda.me</a>
+        <span>•</span>
+        <span>ASP.NET &amp; Flutter</span>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       TOAST NOTIFICATION (Reemplaza cualquier alert())
+       MODAL PARA GESTIONAR LINKS DE APP STORE Y GOOGLE PLAY
        ========================================================= -->
-  <div id="toast" role="status" aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3.5 rounded-xl bg-ink text-limepop dark:bg-limepop dark:text-ink border-2 border-limepop dark:border-ink font-mono text-xs sm:text-sm font-bold hard-shadow-sm">
-    ¡Copiado al portapapeles!
+  <div id="links-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-paper dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase text-vermilion">Configuración rápida</span>
+          <h3 class="font-display font-bold text-2xl">Links de App Store y Google Play</h3>
+        </div>
+        <button id="close-links-modal" type="button" aria-label="Cerrar modal"
+          class="w-9 h-9 rounded-xl bg-white dark:bg-night border-2 border-ink dark:border-paper/50 font-mono font-bold hover:bg-vermilion hover:text-paper transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="links-config-form" class="space-y-4">
+        <!-- Mozarella Pizza Delivery -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-night border-2 border-ink dark:border-paper/40 space-y-3">
+          <div class="font-display font-bold text-base flex items-center gap-2">
+            <span>🍕</span> Mozarella Pizza Delivery
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-limepop text-ink border border-ink">Publicada</span>
+          </div>
+          <div>
+            <label for="input-moz-ios" class="block font-mono text-[11px] font-bold uppercase mb-1">App Store (iOS)</label>
+            <input id="input-moz-ios" type="url" placeholder="https://apps.apple.com/..."
+              class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-nightcard border-2 border-ink dark:border-paper/40 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cobalt" />
+          </div>
+          <div>
+            <label for="input-moz-android" class="block font-mono text-[11px] font-bold uppercase mb-1">Google Play (Android)</label>
+            <input id="input-moz-android" type="url" placeholder="https://play.google.com/store/apps/details?id=..."
+              class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-nightcard border-2 border-ink dark:border-paper/40 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cobalt" />
+          </div>
+        </div>
+
+        <!-- MiRuta -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-night border-2 border-ink dark:border-paper/40 space-y-3">
+          <div class="font-display font-bold text-base flex items-center gap-2">
+            <span>🗺️</span> MiRuta
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-marigold text-ink border border-ink">Opcional</span>
+          </div>
+          <div>
+            <label for="input-miruta-ios" class="block font-mono text-[11px] font-bold uppercase mb-1">App Store (iOS)</label>
+            <input id="input-miruta-ios" type="url" placeholder="Aún sin publicar — pega el link cuando salga"
+              class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-nightcard border-2 border-ink dark:border-paper/40 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cobalt" />
+          </div>
+          <div>
+            <label for="input-miruta-android" class="block font-mono text-[11px] font-bold uppercase mb-1">Google Play (Android)</label>
+            <input id="input-miruta-android" type="url" placeholder="Aún sin publicar — pega el link cuando salga"
+              class="w-full px-3 py-2 rounded-xl bg-paper dark:bg-nightcard border-2 border-ink dark:border-paper/40 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cobalt" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="reset-links-btn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-white dark:bg-night border-2 border-ink dark:border-paper/50 font-mono text-xs font-bold hover:bg-marigold hover:text-ink transition-colors">
+            Restaurar default
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-limepop text-ink font-display font-bold text-sm border-2 border-ink hard-shadow-sm hard-shadow-hover">
+            Guardar enlaces ✓
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- =========================================================
-       LÓGICA INTERACTIVA (JavaScript Puro, Sin Dependencias)
+       TOAST NOTIFICATION (Sin alert())
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div id="toast-text" class="px-4 py-3 rounded-2xl bg-ink text-paper dark:bg-limepop dark:text-ink font-mono text-xs font-bold border-2 border-ink hard-shadow-sm">
+      Notificación
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LÓGICA INTERACTIVA
        ========================================================= -->
   <script>
     (function () {
-      'use strict';
-
-      const EMAIL = 'ericksebastian250607@gmail.com';
+      const EMAIL = 'contact@erickcepeda.me';
 
       /* -------------------------------------------------------
-         1. UTILIDAD: TOAST & COPIADO SEGURO (document.execCommand)
+         UTILIDAD: TOAST
          ------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
       let toastTimer = null;
+
       function showToast(message) {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-        toast.classList.add('translate-y-0', 'opacity-100');
+        if (!toastEl || !toastText) return;
+        toastText.textContent = message;
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-          toast.classList.remove('translate-y-0', 'opacity-100');
-        }, 2600);
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
       }
-
-      function copyToClipboard(text, successMsg) {
-        try {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = text;
-          tempInput.setAttribute('readonly', '');
-          tempInput.style.position = 'fixed';
-          tempInput.style.left = '-9999px';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-          showToast(successMsg || '¡Copiado al portapapeles!');
-        } catch (err) {
-          showToast('Correo: ' + text);
-        }
-      }
-
-      document.getElementById('hero-copy-email')?.addEventListener('click', () => {
-        copyToClipboard(EMAIL, '📋 Correo copiado: ' + EMAIL);
-      });
-      document.getElementById('contact-copy-btn')?.addEventListener('click', () => {
-        copyToClipboard(EMAIL, '📋 Correo copiado: ' + EMAIL);
-      });
 
       /* -------------------------------------------------------
-         2. RELOJ EN VIVO DE PIEDRAS NEGRAS (CST/CDT)
+         1. RELOJ EN VIVO (PIEDRAS NEGRAS) Y AÑO ACTUAL
          ------------------------------------------------------- */
+      const clockEl = document.getElementById('live-clock');
+      const yearEl = document.getElementById('year-now');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
       function updateClock() {
+        if (!clockEl) return;
         try {
           const now = new Date();
-          const formatter = new Intl.DateTimeFormat('es-MX', {
+          clockEl.textContent = now.toLocaleTimeString('es-MX', {
             hour: '2-digit',
             minute: '2-digit',
-            second: '2-digit',
-            hour12: true,
-            timeZone: 'America/Monterrey'
+            hour12: true
           });
-          const timeStr = 'HORA LOCAL: ' + formatter.format(now).toUpperCase();
-          const el1 = document.getElementById('live-clock-1');
-          const el2 = document.getElementById('live-clock-2');
-          if (el1) el1.textContent = timeStr;
-          if (el2) el2.textContent = timeStr;
         } catch (e) {
-          // Fallback silencioso
+          clockEl.textContent = 'MX';
         }
       }
       updateClock();
-      setInterval(updateClock, 1000);
-
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      setInterval(updateClock, 30000);
 
       /* -------------------------------------------------------
-         3. MODO TALLER (DÍA) / MODO NOCTURNO + MENÚ MÓVIL
+         2. MODO TALLER / MODO NOCTURNO
          ------------------------------------------------------- */
-      const themeBtn = document.getElementById('theme-toggle');
-      themeBtn?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        showToast(isDark ? '🌙 Modo Nocturno activado' : '☀️ Modo Taller activado');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        if (themeLabel) themeLabel.textContent = isDark ? 'Taller' : 'Nocturno';
+      }
+
+      themeToggle?.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem('erick_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
       });
 
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenuBtn?.addEventListener('click', () => {
-        mobileMenu?.classList.toggle('hidden');
-      });
-      document.querySelectorAll('.mobile-link').forEach((link) => {
-        link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+      try {
+        if (localStorage.getItem('erick_theme') === 'dark') {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      /* -------------------------------------------------------
+         3. COPIAR CORREO (COMPATIBLE CON IFRAME)
+         ------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn?.addEventListener('click', () => {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = EMAIL;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('📋 Correo copiado al portapapeles');
+        } catch (e) {
+          showToast('✉️ Correo: ' + EMAIL);
+        }
+        document.body.removeChild(tempInput);
       });
 
       /* -------------------------------------------------------
-         4. WIDGET DE HERO: PESTAÑAS + MINI TERMINAL FUNCIONAL
+         4. PESTAÑAS HERO + TERMINAL INTERACTIVA
          ------------------------------------------------------- */
-      const widgetTabs = document.querySelectorAll('.widget-tab-btn');
-      const tabTerminal = document.getElementById('tab-terminal');
-      const tabConsole = document.getElementById('tab-console');
+      const tabTerminalBtn = document.getElementById('tab-btn-terminal');
+      const tabStoresBtn = document.getElementById('tab-btn-stores');
+      const panelTerminal = document.getElementById('panel-terminal');
+      const panelStores = document.getElementById('panel-stores');
 
-      widgetTabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-widget-tab');
-          widgetTabs.forEach((b) => {
-            b.classList.remove('bg-limepop', 'text-ink');
-            b.classList.add('bg-white/10', 'text-paper/80');
-          });
-          btn.classList.add('bg-limepop', 'text-ink');
-          btn.classList.remove('bg-white/10', 'text-paper/80');
+      function switchHeroTab(tab) {
+        const isTerm = tab === 'terminal';
+        panelTerminal?.classList.toggle('hidden', !isTerm);
+        panelStores?.classList.toggle('hidden', isTerm);
 
-          if (target === 'terminal') {
-            tabTerminal?.classList.remove('hidden');
-            tabConsole?.classList.add('hidden');
-          } else {
-            tabTerminal?.classList.add('hidden');
-            tabConsole?.classList.remove('hidden');
-          }
-        });
-      });
+        if (tabTerminalBtn && tabStoresBtn) {
+          tabTerminalBtn.className = isTerm
+            ? 'px-2.5 py-1 rounded-lg bg-limepop text-ink transition-colors'
+            : 'px-2.5 py-1 rounded-lg text-paper/70 hover:text-paper transition-colors';
+          tabStoresBtn.className = !isTerm
+            ? 'px-2.5 py-1 rounded-lg bg-limepop text-ink transition-colors'
+            : 'px-2.5 py-1 rounded-lg text-paper/70 hover:text-paper transition-colors';
+        }
+      }
+
+      tabTerminalBtn?.addEventListener('click', () => switchHeroTab('terminal'));
+      tabStoresBtn?.addEventListener('click', () => switchHeroTab('stores'));
 
       const terminalOutput = document.getElementById('terminal-output');
       const terminalForm = document.getElementById('terminal-form');
       const terminalInput = document.getElementById('terminal-input');
 
       const COMMANDS = {
-        help: 'Comandos disponibles: whoami, projects, stack, status, contact, clear',
-        whoami: 'Erick Sebastián Santibañez Cepeda (aka @Cordiaxis). Estudiante universitario y desarrollador Junior especializado en Backend (ASP.NET) y Mobile/Frontend (Flutter).',
-        projects: '1) Mozarella Pizza Delivery (Producción en iOS y Android - com.weebman.delivery)\n2) MiRuta (Flutter + Firebase)\n3) Infraestructura Cloud & APIs (ASP.NET, Cloudflare, Twilio, GCP, VPS)',
-        stack: 'ASP.NET (C#), Flutter (Dart) para iOS y Android, Firebase, GCP, Cloudflare, Twilio API, Linux VPS y Git/GitHub.',
-        status: '🟢 Activo y buscando oportunidades: prácticas, rol junior (.NET / Flutter) o proyectos freelance.',
-        contact: '📧 ericksebastian250607@gmail.com | GitHub: @cordiaxis'
+        help: 'Comandos disponibles: whoami, stack, projects, contact, status, clear',
+        whoami: 'Erick Cepeda — Desarrollador Junior enfocado en Backend (ASP.NET / C#) y Mobile (Flutter iOS & Android).',
+        stack: 'Backend: ASP.NET Core, C#, Firebase, GCP, Cloudflare, VPS Linux | Mobile: Flutter, Dart, iOS, Android | APIs: Twilio.',
+        projects: '1) Mozarella Pizza Delivery (iOS & Android en producción) | 2) MiRuta (En desarrollo) | 3) Aplicación de Química & WiFi Viewer (GitHub).',
+        contact: 'Correo: contact@erickcepeda.me | Web: https://erickcepeda.me',
+        status: '🟢 Disponible para oportunidades Junior Backend / Mobile (remoto o híbrido).'
       };
 
-      function appendTerminalLine(text, className) {
+      function appendTerminalLine(text, colorClass) {
         if (!terminalOutput) return;
-        const p = document.createElement('p');
-        if (className) p.className = className;
-        p.style.whiteSpace = 'pre-line';
-        p.textContent = text;
-        terminalOutput.appendChild(p);
+        const line = document.createElement('div');
+        line.className = colorClass;
+        line.textContent = text;
+        terminalOutput.appendChild(line);
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
       }
 
       function runCommand(rawCmd) {
         const cmd = rawCmd.trim().toLowerCase();
         if (!cmd) return;
-
         if (cmd === 'clear') {
           if (terminalOutput) terminalOutput.innerHTML = '';
-          appendTerminalLine('cordiaxis@piedras-negras:~$ clear', 'text-limepop');
+          appendTerminalLine('# Consola limpia. Escribe "help" para ver comandos.', 'text-paper/60');
           return;
         }
-
-        appendTerminalLine('cordiaxis@piedras-negras:~$ ' + cmd, 'text-limepop');
+        appendTerminalLine('erick@piedras-negras:~$ ' + cmd, 'text-limepop');
         if (COMMANDS[cmd]) {
           appendTerminalLine(COMMANDS[cmd], 'text-paper/90');
         } else {
@@ -951,67 +861,234 @@
 
       document.querySelectorAll('.quick-cmd').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cmd = btn.getAttribute('data-cmd') || '';
-          runCommand(cmd);
+          const cmd = btn.getAttribute('data-cmd');
+          if (cmd) runCommand(cmd);
         });
       });
 
       /* -------------------------------------------------------
-         5. SIMULADOR INTERACTIVO DE PEDIDO (Mozarella Pizza)
+         5. GESTOR DE LINKS DE APP STORE Y GOOGLE PLAY
+         ------------------------------------------------------- */
+      const STORAGE_KEY = 'erick_cepeda_app_links_v1';
+
+      const DEFAULT_APP_LINKS = {
+        mozarella: {
+          ios: 'https://apps.apple.com/mx/app/mozarella-pizza-delivery/id6825623540',
+          android: 'https://play.google.com/store/apps/details?id=com.weebman.delivery'
+        },
+        miruta: {
+          ios: '',
+          android: ''
+        }
+      };
+
+      function loadAppLinks() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return JSON.parse(JSON.stringify(DEFAULT_APP_LINKS));
+          const parsed = JSON.parse(saved);
+          return {
+            mozarella: {
+              ios: parsed?.mozarella?.ios ?? DEFAULT_APP_LINKS.mozarella.ios,
+              android: parsed?.mozarella?.android ?? DEFAULT_APP_LINKS.mozarella.android
+            },
+            miruta: {
+              ios: parsed?.miruta?.ios ?? '',
+              android: parsed?.miruta?.android ?? ''
+            }
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_APP_LINKS));
+        }
+      }
+
+      let appLinks = loadAppLinks();
+
+      function createStoreButton(store, url, compact) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const isIOS = store === 'ios';
+        const iconSvg = isIOS
+          ? '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-.99 2.96 1.07.08 2.15-.53 2.81-1.34z"/></svg>'
+          : '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>';
+
+        if (compact) {
+          a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-limepop hover:text-ink text-paper font-mono text-[11px] font-bold border border-paper/20 transition-colors';
+          a.innerHTML = iconSvg + '<span>' + (isIOS ? 'App Store ↗' : 'Google Play ↗') + '</span>';
+        } else {
+          const styleClasses = isIOS
+            ? 'bg-ink text-paper hover:bg-cobalt'
+            : 'bg-limepop text-ink hover:bg-marigold';
+          a.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors ' + styleClasses;
+          a.innerHTML = iconSvg + '<span>' + (isIOS ? 'App Store' : 'Google Play') + '</span><span class="opacity-70">↗</span>';
+        }
+        return a;
+      }
+
+      function renderStoreLinks() {
+        const mozContainer = document.getElementById('links-mozarella');
+        const consoleMozContainer = document.getElementById('console-mozarella-links');
+        const mirutaContainer = document.getElementById('links-miruta');
+
+        [
+          { el: mozContainer, compact: false },
+          { el: consoleMozContainer, compact: true }
+        ].forEach(({ el, compact }) => {
+          if (!el) return;
+          el.innerHTML = '';
+          const hasIos = Boolean(appLinks.mozarella.ios.trim());
+          const hasAndroid = Boolean(appLinks.mozarella.android.trim());
+
+          if (hasIos) el.appendChild(createStoreButton('ios', appLinks.mozarella.ios.trim(), compact));
+          if (hasAndroid) el.appendChild(createStoreButton('android', appLinks.mozarella.android.trim(), compact));
+
+          if (!hasIos && !hasAndroid) {
+            const badge = document.createElement('span');
+            badge.className = 'font-mono text-xs opacity-65';
+            badge.textContent = 'Sin enlaces configurados todavía.';
+            el.appendChild(badge);
+          }
+        });
+
+        if (mirutaContainer) {
+          mirutaContainer.innerHTML = '';
+          const hasIos = Boolean(appLinks.miruta.ios.trim());
+          const hasAndroid = Boolean(appLinks.miruta.android.trim());
+
+          if (hasIos) mirutaContainer.appendChild(createStoreButton('ios', appLinks.miruta.ios.trim(), false));
+          if (hasAndroid) mirutaContainer.appendChild(createStoreButton('android', appLinks.miruta.android.trim(), false));
+
+          if (!hasIos && !hasAndroid) {
+            const badge = document.createElement('span');
+            badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper/80 text-ink font-mono text-[11px] font-bold border-2 border-dashed border-ink/60';
+            badge.textContent = '⏳ Próximamente en App Store y Google Play';
+            mirutaContainer.appendChild(badge);
+          }
+        }
+      }
+
+      renderStoreLinks();
+
+      const linksModal = document.getElementById('links-modal');
+      const openModalBtn = document.getElementById('open-links-modal');
+      const closeModalBtn = document.getElementById('close-links-modal');
+      const linksForm = document.getElementById('links-config-form');
+      const resetLinksBtn = document.getElementById('reset-links-btn');
+
+      const inputMozIos = document.getElementById('input-moz-ios');
+      const inputMozAndroid = document.getElementById('input-moz-android');
+      const inputMirutaIos = document.getElementById('input-miruta-ios');
+      const inputMirutaAndroid = document.getElementById('input-miruta-android');
+
+      function openLinksModal() {
+        if (!linksModal) return;
+        if (inputMozIos) inputMozIos.value = appLinks.mozarella.ios || '';
+        if (inputMozAndroid) inputMozAndroid.value = appLinks.mozarella.android || '';
+        if (inputMirutaIos) inputMirutaIos.value = appLinks.miruta.ios || '';
+        if (inputMirutaAndroid) inputMirutaAndroid.value = appLinks.miruta.android || '';
+        linksModal.classList.remove('hidden');
+        linksModal.classList.add('flex');
+      }
+
+      function closeLinksModal() {
+        if (!linksModal) return;
+        linksModal.classList.add('hidden');
+        linksModal.classList.remove('flex');
+      }
+
+      openModalBtn?.addEventListener('click', openLinksModal);
+      closeModalBtn?.addEventListener('click', closeLinksModal);
+      linksModal?.addEventListener('click', (e) => {
+        if (e.target === linksModal) closeLinksModal();
+      });
+
+      linksForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        appLinks = {
+          mozarella: {
+            ios: inputMozIos?.value.trim() || '',
+            android: inputMozAndroid?.value.trim() || ''
+          },
+          miruta: {
+            ios: inputMirutaIos?.value.trim() || '',
+            android: inputMirutaAndroid?.value.trim() || ''
+          }
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appLinks));
+        } catch (err) {}
+        renderStoreLinks();
+        closeLinksModal();
+        showToast('✅ Links de tiendas actualizados');
+      });
+
+      resetLinksBtn?.addEventListener('click', () => {
+        appLinks = JSON.parse(JSON.stringify(DEFAULT_APP_LINKS));
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        renderStoreLinks();
+        openLinksModal();
+        showToast('↺ Enlaces restaurados por defecto');
+      });
+
+      /* -------------------------------------------------------
+         6. SIMULADOR INTERACTIVO DE PEDIDO (MOZARELLA PIZZA)
          ------------------------------------------------------- */
       const simBtn = document.getElementById('simulate-order-btn');
       const orderLog = document.getElementById('order-log');
-      const orderSteps = [
-        { id: 'step-1', msg: '1/4 — Pedido #204 recibido en backend ASP.NET y guardado en Firebase.' },
-        { id: 'step-2', msg: '2/4 — Notificación SMS enviada al cliente vía Twilio API.' },
-        { id: 'step-3', msg: '3/4 — Repartidor asignado en app Flutter (iOS/Android). En camino 🛵' },
-        { id: 'step-4', msg: '4/4 — ¡Pedido entregado! Estado actualizado en tiempo real ✅' }
-      ];
       let simRunning = false;
+
+      const ORDER_STEPS = [
+        { id: 'step-1', msg: '🍕 Pedido #402 recibido en backend ASP.NET desde la app Flutter...' },
+        { id: 'step-2', msg: '📲 Notificación enviada automáticamente vía Twilio API + Firebase...' },
+        { id: 'step-3', msg: '🛵 Repartidor asignado. Seguimiento de entrega en progreso...' },
+        { id: 'step-4', msg: '✅ ¡Pedido entregado! Ciclo completo finalizado en producción.' }
+      ];
 
       simBtn?.addEventListener('click', () => {
         if (simRunning) return;
         simRunning = true;
         simBtn.textContent = '⏳ Simulando...';
 
-        // Reset visual de todos los pasos
         document.querySelectorAll('.order-step').forEach((el) => {
           el.classList.remove('bg-limepop', 'text-ink', 'border-ink', 'scale-105');
-          el.classList.add('bg-white/60', 'dark:bg-white/5', 'border-ink/20', 'dark:border-paper/20');
         });
 
-        orderSteps.forEach((step, idx) => {
+        ORDER_STEPS.forEach((step, idx) => {
           setTimeout(() => {
             const el = document.getElementById(step.id);
             if (el) {
-              el.classList.remove('bg-white/60', 'dark:bg-white/5', 'border-ink/20', 'dark:border-paper/20');
               el.classList.add('bg-limepop', 'text-ink', 'border-ink', 'scale-105');
             }
             if (orderLog) orderLog.textContent = step.msg;
 
-            if (idx === orderSteps.length - 1) {
+            if (idx === ORDER_STEPS.length - 1) {
               simRunning = false;
               simBtn.textContent = '↻ Simular de nuevo';
             }
-          }, idx * 750);
+          }, idx * 850);
         });
       });
 
       /* -------------------------------------------------------
-         6. TABLERO INTERACTIVO DE STACK ("STICKERS")
+         7. TABLERO INTERACTIVO DE STACK (STICKERS)
          ------------------------------------------------------- */
       const STACK_ITEMS = [
         { name: 'Flutter & Dart', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'Core Frontend 📱', desc: 'Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS y Android desde una sola base de código.' },
-        { name: 'iOS & Android (Stores)', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'En Producción 🚀', desc: 'Experiencia real compilando, firmando, pasando revisiones y publicando aplicaciones en producción tanto en App Store como en Google Play.' },
-        { name: 'ASP.NET Core', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Core Backend ⚙️', desc: 'Desarrollo de APIs REST, lógica de negocio, autenticación y servicios robustos en el servidor usando el ecosistema .NET.' },
-        { name: 'C# / .NET', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Uso diario 💻', desc: 'Mi lenguaje principal en backend: tipado fuerte, arquitectura limpia y alto rendimiento para construir servicios mantenibles.' },
-        { name: 'Firebase', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'BaaS & Realtime 🔥', desc: 'Autenticación, base de datos en tiempo real/Firestore, notificaciones push y servicios en la nube integrados directo con Flutter.' },
-        { name: 'Google Cloud (GCP)', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Cloud ☁️', desc: 'Integración de APIs de Google, servicios administrados y gestión de proyectos en Google Cloud Platform.' },
-        { name: 'Cloudflare', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Edge & DNS 🛡️', desc: 'Configuración de DNS, seguridad, proxies y protección para que mis APIs y servicios respondan rápido y seguros.' },
-        { name: 'Linux & VPS', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Servidores 🖥️', desc: 'Despliegue y administración de servidores propios (VPS) para alojar backends en ASP.NET, bases de datos y webhooks.' },
+        { name: 'iOS & Android', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'Producción 🚀', desc: 'Compilación, firmas, pruebas cerradas y publicación real en App Store y Google Play Console.' },
+        { name: 'ASP.NET Core', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Core Backend ⚙️', desc: 'Construcción de APIs REST robustas, lógica de negocio, autenticación y arquitectura limpia en el ecosistema .NET.' },
+        { name: 'C#', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Lenguaje principal 💻', desc: 'Mi lenguaje base en backend: tipado fuerte, programación orientada a objetos, LINQ y servicios escalables.' },
+        { name: 'Firebase', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Cloud & Realtime 🔥', desc: 'Autenticación, Firestore/Realtime DB, notificaciones push (FCM) e integración directa con Flutter.' },
+        { name: 'Google Cloud (GCP)', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Infraestructura ☁️', desc: 'Manejo de proyectos en la nube, APIs de Google, servicios gestionados y despliegue.' },
+        { name: 'Cloudflare', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'DNS & Edge 🛡️', desc: 'Configuración de dominios, DNS, SSL y protección de servicios en producción.' },
+        { name: 'Linux VPS', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Servidores 🖥️', desc: 'Despliegue y administración de backends y bases de datos en servidores virtuales mediante terminal SSH.' },
         { name: 'Twilio API', cat: 'tools', catLabel: 'APIs & Workflow', badge: 'Mensajería 📲', desc: 'Integración de notificaciones y comunicación automatizada por SMS/mensajería en flujos reales de negocio.' },
-        { name: 'Git & GitHub', cat: 'tools', catLabel: 'APIs & Workflow', badge: 'Control de versiones 🌿', desc: 'Flujo de ramas, commits claros y gestión de repositorios bajo mi cuenta @cordiaxis.' },
-        { name: 'AI Dev Workflows', cat: 'tools', catLabel: 'APIs & Workflow', badge: 'Productividad 🤖', desc: 'Uso estratégico de modelos y agentes (Gemini, herramientas agénticas) para acelerar desarrollo, debugging y pruebas con criterio propio.' }
+        { name: 'Git & GitHub', cat: 'tools', catLabel: 'APIs & Workflow', badge: 'Control de versiones 🌿', desc: 'Flujo de ramas, commits claros y gestión de repositorios para proyectos personales y colaborativos.' },
+        { name: 'AI Dev Workflows', cat: 'tools', catLabel: 'APIs & Workflow', badge: 'Productividad 🤖', desc: 'Uso estratégico de modelos y agentes para acelerar desarrollo, debugging y pruebas con criterio propio.' }
       ];
 
       const stackGrid = document.getElementById('stack-grid');
@@ -1019,87 +1096,118 @@
       const detailTitle = document.getElementById('stack-detail-title');
       const detailDesc = document.getElementById('stack-detail-desc');
       const detailBadge = document.getElementById('stack-detail-badge');
+      let activeStackName = STACK_ITEMS[0].name;
 
-      let activeFilter = 'all';
-      let activeItemName = STACK_ITEMS[0].name;
-
-      function updateStackDetail(item) {
-        if (!item) return;
+      function selectStackItem(item) {
+        activeStackName = item.name;
         if (detailCat) detailCat.textContent = item.catLabel;
         if (detailTitle) detailTitle.textContent = item.name;
         if (detailDesc) detailDesc.textContent = item.desc;
         if (detailBadge) detailBadge.textContent = item.badge;
       }
 
-      function renderStack() {
+      function renderStack(filter) {
         if (!stackGrid) return;
         stackGrid.innerHTML = '';
-
-        const filtered = activeFilter === 'all'
-          ? STACK_ITEMS
-          : STACK_ITEMS.filter((item) => item.cat === activeFilter);
+        const filtered = filter === 'all' ? STACK_ITEMS : STACK_ITEMS.filter((i) => i.cat === filter);
 
         filtered.forEach((item) => {
-          const isSelected = item.name === activeItemName;
           const btn = document.createElement('button');
           btn.type = 'button';
+          const isSelected = item.name === activeStackName;
+          btn.className = 'px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 border-ink dark:border-paper/60 hard-shadow-sm hard-shadow-hover transition-all ' +
+            (isSelected
+              ? 'bg-limepop text-ink -translate-y-0.5'
+              : 'bg-white dark:bg-nightcard text-ink dark:text-paper hover:bg-marigold hover:text-ink');
           btn.textContent = item.name;
-          btn.className = isSelected
-            ? 'px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 border-ink bg-limepop text-ink hard-shadow-sm transition-all'
-            : 'px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 border-ink dark:border-paper/50 bg-white dark:bg-nightcard text-ink dark:text-paper hard-shadow-hover transition-all';
-
           btn.addEventListener('click', () => {
-            activeItemName = item.name;
-            updateStackDetail(item);
-            renderStack();
+            selectStackItem(item);
+            renderStack(filter);
           });
-
           stackGrid.appendChild(btn);
         });
       }
 
       document.querySelectorAll('.stack-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeFilter = btn.getAttribute('data-filter') || 'all';
-
+          const filter = btn.getAttribute('data-filter') || 'all';
           document.querySelectorAll('.stack-filter-btn').forEach((b) => {
             b.classList.remove('bg-ink', 'text-paper', 'dark:bg-limepop', 'dark:text-ink');
             b.classList.add('bg-white', 'dark:bg-nightcard');
           });
-          btn.classList.remove('bg-white', 'dark:bg-nightcard');
           btn.classList.add('bg-ink', 'text-paper', 'dark:bg-limepop', 'dark:text-ink');
-
-          const filtered = activeFilter === 'all'
-            ? STACK_ITEMS
-            : STACK_ITEMS.filter((item) => item.cat === activeFilter);
-          if (filtered.length > 0 && !filtered.some((i) => i.name === activeItemName)) {
-            activeItemName = filtered[0].name;
-            updateStackDetail(filtered[0]);
-          }
-          renderStack();
+          btn.classList.remove('bg-white', 'dark:bg-nightcard');
+          renderStack(filter);
         });
       });
 
-      renderStack();
-      updateStackDetail(STACK_ITEMS[0]);
+      renderStack('all');
 
       /* -------------------------------------------------------
-         7. FORMULARIO RÁPIDO DE CONTACTO (mailto + fallback)
+         8. SINCRONIZACIÓN EN VIVO CON GITHUB API (REPOS PÚBLICOS)
+         ------------------------------------------------------- */
+      const GITHUB_REPOS = [
+        {
+          repo: 'Cordiaxis/Aplicacion_de_Quimica',
+          langEl: 'gh-lang-quimica',
+          descEl: 'gh-desc-quimica',
+          metaEl: 'gh-meta-quimica'
+        },
+        {
+          repo: 'Cordiaxis/Wifi-Viewer',
+          langEl: 'gh-lang-wifi',
+          descEl: 'gh-desc-wifi',
+          metaEl: 'gh-meta-wifi'
+        }
+      ];
+
+      async function hydrateGitHubRepos() {
+        await Promise.all(
+          GITHUB_REPOS.map(async ({ repo, langEl, descEl, metaEl }) => {
+            try {
+              const res = await fetch(`https://api.github.com/repos/${repo}`, {
+                headers: { Accept: 'application/vnd.github+json' }
+              });
+              if (!res.ok) return;
+              const data = await res.json();
+
+              const langNode = document.getElementById(langEl);
+              const descNode = document.getElementById(descEl);
+              const metaNode = document.getElementById(metaEl);
+
+              if (langNode && data.language) {
+                langNode.textContent = data.language;
+              }
+              if (descNode && data.description && data.description.trim()) {
+                descNode.textContent = data.description.trim();
+              }
+              if (metaNode) {
+                const stars = typeof data.stargazers_count === 'number' ? `★ ${data.stargazers_count}` : '';
+                const updated = data.pushed_at
+                  ? new Date(data.pushed_at).toLocaleDateString('es-MX', { year: 'numeric', month: 'short' })
+                  : '';
+                const parts = [stars, updated ? `Act. ${updated}` : ''].filter(Boolean);
+                if (parts.length) metaNode.textContent = parts.join(' • ');
+              }
+            } catch (err) {}
+          })
+        );
+      }
+
+      hydrateGitHubRepos();
+
+      /* -------------------------------------------------------
+         9. FORMULARIO DE CONTACTO DIRECTO (MAILTO)
          ------------------------------------------------------- */
       const contactForm = document.getElementById('contact-form');
       contactForm?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nameInput = document.getElementById('sender-name');
-        const msgInput = document.getElementById('sender-msg');
-        const name = nameInput ? nameInput.value.trim() : '';
-        const msg = msgInput ? msgInput.value.trim() : '';
-
-        if (!name || !msg) return;
-
+        const name = document.getElementById('sender-name')?.value.trim() || 'Contacto';
+        const msg = document.getElementById('sender-msg')?.value.trim() || '';
         const subject = encodeURIComponent(`Contacto desde portafolio — ${name}`);
-        const body = encodeURIComponent(`Hola Erick,\n\nSoy ${name}.\n\n${msg}\n`);
+        const body = encodeURIComponent(`Hola Erick,\n\n${msg}\n\n— ${name}`);
         window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-        showToast('✉️ Abriendo tu app de correo...');
+        showToast('✉️ Abriendo tu cliente de correo...');
       });
     })();
   </script>

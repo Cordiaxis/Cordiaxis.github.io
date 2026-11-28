@@ -230,7 +230,7 @@
               </button>
               <button id="tab-btn-stores" type="button"
                 class="px-2.5 py-1 rounded-lg text-paper/70 hover:text-paper transition-colors">
-                app-stores
+                apps &amp; web
               </button>
             </div>
           </div>
@@ -261,20 +261,35 @@
             </form>
           </div>
 
-          <!-- Panel 2: Ficha de App Stores -->
-          <div id="panel-stores" class="hidden p-4 sm:p-5 space-y-4">
-            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-2.5">
+          <!-- Panel 2: Ficha de Apps & Web en vivo -->
+          <div id="panel-stores" class="hidden p-4 sm:p-5 space-y-3.5">
+            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-sm">🍕 Mozarella Pizza Delivery</span>
                 <span class="px-2 py-0.5 rounded bg-limepop text-ink font-mono text-[10px] font-bold">PRODUCCIÓN</span>
               </div>
               <p class="font-mono text-xs text-paper/65">Flutter • App iOS &amp; Android</p>
               <p class="text-xs text-paper/80 leading-relaxed">
-                Publicada y en producción tanto en <strong>iOS</strong> como en <strong>Android</strong>, superando revisiones,
-                pruebas cerradas y cumplimiento de políticas en ambas tiendas.
+                Publicada en <strong>App Store</strong> y <strong>Google Play</strong>, superando revisiones, pruebas cerradas y políticas en ambas tiendas.
               </p>
               <!-- Botones dinámicos de tiendas en la ficha del hero -->
               <div id="console-mozarella-links" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm">🧪 Aplicación de Química</span>
+                <span class="px-2 py-0.5 rounded bg-cobalt text-paper font-mono text-[10px] font-bold">FLUTTER WEB</span>
+              </div>
+              <p class="text-xs text-paper/80 leading-relaxed">
+                Tabla periódica interactiva, calculadora de compuestos inorgánicos y principio de Aufbau desplegados en la web.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-0.5">
+                <a href="https://quimica.erickcepeda.me" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-limepop hover:text-ink text-paper font-mono text-[11px] font-bold border border-paper/20 transition-colors">
+                  <span>🌐 quimica.erickcepeda.me ↗</span>
+                </a>
+              </div>
             </div>
 
             <div class="p-3.5 rounded-xl bg-white/5 border border-paper/15 space-y-1.5">
@@ -414,6 +429,87 @@
           </div>
         </article>
 
+        <!-- Proyecto 3: Aplicación de Química (Flutter Web en producción) -->
+        <article class="lg:col-span-12 rounded-3xl bg-white dark:bg-nightcard border-2 border-ink dark:border-paper/60 hard-shadow p-6 sm:p-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Detalle principal y enlaces -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-lg bg-cobalt text-paper font-mono text-[11px] font-bold border border-ink">🌐 EN PRODUCCIÓN (FLUTTER WEB)</span>
+                  <span class="font-mono text-xs opacity-65">quimica.erickcepeda.me</span>
+                </div>
+
+                <h3 class="font-display font-bold text-2xl sm:text-3xl">🧪 Aplicación de Química</h3>
+
+                <p class="text-sm sm:text-base opacity-85 leading-relaxed">
+                  Aplicación web educativa y de consulta desarrollada con <strong>Flutter Web</strong> y desplegada en producción bajo subdominio propio. Diseñada para buscar elementos al instante, resolver compuestos y visualizar configuraciones electrónicas desde una interfaz ágil y limpia.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-4 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a href="https://quimica.erickcepeda.me" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-limepop text-ink hover:bg-marigold font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9Z" />
+                    </svg>
+                    <span>Abrir aplicación web</span>
+                    <span class="opacity-75">↗</span>
+                  </a>
+
+                  <a href="https://github.com/Cordiaxis/Aplicacion_de_Quimica" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink dark:border-paper/40 hard-shadow-sm hard-shadow-hover transition-colors">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                    </svg>
+                    <span>Ver código en GitHub</span>
+                    <span class="opacity-75">↗</span>
+                  </a>
+
+                  <span id="gh-meta-quimica" class="font-mono text-[11px] opacity-65">Código público</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-md bg-marigold/60 text-ink border border-ink">Flutter Web</span>
+                  <span id="gh-lang-quimica" class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">Dart</span>
+                  <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">Cloudflare DNS</span>
+                  <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-night border border-ink dark:border-paper/40">App Educativa</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel de módulos incluidos -->
+            <div class="lg:col-span-5 rounded-2xl bg-paper dark:bg-night border-2 border-ink dark:border-paper/30 p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold uppercase tracking-wide">Herramientas integradas</span>
+                <a href="https://quimica.erickcepeda.me" target="_blank" rel="noopener noreferrer"
+                  class="font-mono text-[11px] font-bold text-cobalt dark:text-limepop hover:underline">
+                  Probar en vivo ↗
+                </a>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="p-3 rounded-xl bg-white dark:bg-nightcard border border-ink/25 dark:border-paper/20 space-y-0.5">
+                  <div class="font-mono text-xs font-bold">⚛️ Tabla Periódica Interactiva</div>
+                  <p class="text-xs opacity-80 leading-relaxed">Buscador rápido y consulta de elementos por nombre, símbolo y número atómico.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white dark:bg-nightcard border border-ink/25 dark:border-paper/20 space-y-0.5">
+                  <div class="font-mono text-xs font-bold">⚗️ Calculadora de Compuestos Inorgánicos</div>
+                  <p class="text-xs opacity-80 leading-relaxed">Resolución y análisis práctico de formulación y nomenclatura inorgánica.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white dark:bg-nightcard border border-ink/25 dark:border-paper/20 space-y-0.5">
+                  <div class="font-mono text-xs font-bold">🧬 Principio de Aufbau</div>
+                  <p class="text-xs opacity-80 leading-relaxed">Cálculo y visualización clara de la configuración electrónica por orbitales.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Proyectos de código abierto en GitHub -->
         <div class="col-span-full space-y-5 pt-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -430,55 +526,27 @@
             </a>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Proyecto GitHub 1: Aplicación de Química -->
-            <article class="rounded-3xl bg-white dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-lg bg-cobalt text-paper font-mono text-[11px] font-bold border border-ink">🧪 APP EDUCATIVA</span>
-                  <span id="gh-lang-quimica" class="px-2.5 py-1 rounded-lg bg-paper dark:bg-night font-mono text-[11px] font-bold border border-ink dark:border-paper/40">Repositorio GitHub</span>
-                </div>
-                <h4 class="font-display font-bold text-2xl">Aplicación de Química</h4>
-                <p id="gh-desc-quimica" class="text-sm opacity-85 leading-relaxed">
-                  Aplicación enfocada en consultas y herramientas prácticas de química, diseñada para facilitar el aprendizaje y cálculo rápido de conceptos desde una interfaz clara y directa.
-                </p>
+          <!-- Proyecto GitHub: WiFi Viewer -->
+          <article class="rounded-3xl bg-white dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-vermilion text-paper font-mono text-[11px] font-bold border border-ink">📡 UTILIDAD / REDES</span>
+                <span id="gh-lang-wifi" class="px-2.5 py-1 rounded-lg bg-paper dark:bg-night font-mono text-[11px] font-bold border border-ink dark:border-paper/40">Repositorio GitHub</span>
               </div>
+              <h4 class="font-display font-bold text-2xl">WiFi Viewer</h4>
+              <p id="gh-desc-wifi" class="text-sm opacity-85 leading-relaxed">
+                Herramienta práctica para visualizar e inspeccionar información de redes Wi-Fi de forma rápida, enfocada en utilidad directa y una experiencia limpia.
+              </p>
+            </div>
 
-              <div class="flex flex-col gap-3 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <a href="https://github.com/Cordiaxis/Aplicacion_de_Quimica" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors">
-                    Ver código en GitHub ↗
-                  </a>
-                  <span id="gh-meta-quimica" class="font-mono text-[11px] opacity-65">Código público</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyecto GitHub 2: WiFi Viewer -->
-            <article class="rounded-3xl bg-white dark:bg-nightcard text-ink dark:text-paper border-2 border-ink dark:border-paper/60 hard-shadow p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-lg bg-vermilion text-paper font-mono text-[11px] font-bold border border-ink">📡 UTILIDAD / REDES</span>
-                  <span id="gh-lang-wifi" class="px-2.5 py-1 rounded-lg bg-paper dark:bg-night font-mono text-[11px] font-bold border border-ink dark:border-paper/40">Repositorio GitHub</span>
-                </div>
-                <h4 class="font-display font-bold text-2xl">WiFi Viewer</h4>
-                <p id="gh-desc-wifi" class="text-sm opacity-85 leading-relaxed">
-                  Herramienta práctica para visualizar e inspeccionar información de redes Wi-Fi de forma rápida, enfocada en utilidad directa y una experiencia limpia.
-                </p>
-              </div>
-
-              <div class="flex flex-col gap-3 pt-3 border-t-2 border-dashed border-ink/15 dark:border-paper/15">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <a href="https://github.com/Cordiaxis/Wifi-Viewer" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink hard-shadow-sm hard-shadow-hover transition-colors">
-                    Ver código en GitHub ↗
-                  </a>
-                  <span id="gh-meta-wifi" class="font-mono text-[11px] opacity-65">Código público</span>
-                </div>
-              </div>
-            </article>
-          </div>
+            <div class="flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 pt-3 md:pt-0 border-t-2 md:border-t-0 border-dashed border-ink/15 dark:border-paper/15 shrink-0">
+              <a href="https://github.com/Cordiaxis/Wifi-Viewer" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-paper hover:bg-cobalt font-mono text-xs font-bold border-2 border-ink dark:border-paper/40 hard-shadow-sm hard-shadow-hover transition-colors">
+                Ver código en GitHub ↗
+              </a>
+              <span id="gh-meta-wifi" class="font-mono text-[11px] opacity-65">Código público</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -517,7 +585,7 @@
           </div>
           <h3 id="stack-detail-title" class="font-display font-bold text-2xl">Flutter &amp; Dart</h3>
           <p id="stack-detail-desc" class="text-sm leading-relaxed opacity-85">
-            Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS y Android desde una sola base de código.
+            Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS, Android y Web desde una sola base de código.
           </p>
         </div>
       </div>
@@ -821,8 +889,8 @@
       const COMMANDS = {
         help: 'Comandos disponibles: whoami, stack, projects, contact, status, clear',
         whoami: 'Erick Cepeda — Desarrollador Junior enfocado en Backend (ASP.NET / C#) y Mobile (Flutter iOS & Android).',
-        stack: 'Backend: ASP.NET Core, C#, Firebase, GCP, Cloudflare, VPS Linux | Mobile: Flutter, Dart, iOS, Android | APIs: Twilio.',
-        projects: '1) Mozarella Pizza Delivery (iOS & Android en producción) | 2) MiRuta (En desarrollo) | 3) Aplicación de Química & WiFi Viewer (GitHub).',
+        stack: 'Backend: ASP.NET Core, C#, Firebase, GCP, Cloudflare, VPS Linux | Frontend: Flutter (iOS, Android & Web), Dart | APIs: Twilio.',
+        projects: '1) Mozarella Pizza Delivery (iOS & Android en producción) | 2) Aplicación de Química (Flutter Web: https://quimica.erickcepeda.me) | 3) MiRuta (En desarrollo) | 4) WiFi Viewer (GitHub).',
         contact: 'Correo: contact@erickcepeda.me | Web: https://erickcepeda.me',
         status: '🟢 Disponible para oportunidades Junior Backend / Mobile (remoto o híbrido).'
       };
@@ -1078,7 +1146,7 @@
          7. TABLERO INTERACTIVO DE STACK (STICKERS)
          ------------------------------------------------------- */
       const STACK_ITEMS = [
-        { name: 'Flutter & Dart', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'Core Frontend 📱', desc: 'Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS y Android desde una sola base de código.' },
+        { name: 'Flutter & Dart', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'Core Frontend 📱', desc: 'Mi framework principal de frontend y desarrollo móvil para construir interfaces fluidas y publicar en iOS, Android y Web desde una sola base de código.' },
         { name: 'iOS & Android', cat: 'mobile', catLabel: 'Mobile & UI', badge: 'Producción 🚀', desc: 'Compilación, firmas, pruebas cerradas y publicación real en App Store y Google Play Console.' },
         { name: 'ASP.NET Core', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Core Backend ⚙️', desc: 'Construcción de APIs REST robustas, lógica de negocio, autenticación y arquitectura limpia en el ecosistema .NET.' },
         { name: 'C#', cat: 'backend', catLabel: 'Backend & Cloud', badge: 'Lenguaje principal 💻', desc: 'Mi lenguaje base en backend: tipado fuerte, programación orientada a objetos, LINQ y servicios escalables.' },
@@ -1150,7 +1218,7 @@
         {
           repo: 'Cordiaxis/Aplicacion_de_Quimica',
           langEl: 'gh-lang-quimica',
-          descEl: 'gh-desc-quimica',
+          descEl: null,
           metaEl: 'gh-meta-quimica'
         },
         {
@@ -1171,9 +1239,9 @@
               if (!res.ok) return;
               const data = await res.json();
 
-              const langNode = document.getElementById(langEl);
-              const descNode = document.getElementById(descEl);
-              const metaNode = document.getElementById(metaEl);
+              const langNode = langEl ? document.getElementById(langEl) : null;
+              const descNode = descEl ? document.getElementById(descEl) : null;
+              const metaNode = metaEl ? document.getElementById(metaEl) : null;
 
               if (langNode && data.language) {
                 langNode.textContent = data.language;
